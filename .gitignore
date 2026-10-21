@@ -9,14 +9,17 @@ venv/
 
 /data/
 /outputs/
+/tmp/
 /docs/
 wandb/
+events.out.tfevents.*
 *.h5
 *.hdf5
 *.zarr/
 *.pt
 *.pth
 *.safetensors
+*.ckpt
 
 .env
 .env.*
