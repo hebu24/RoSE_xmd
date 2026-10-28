@@ -1,0 +1,706 @@
+{
+  "rule": "end after first 6 consecutive success frames; no evaluation data modified",
+  "source": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/paper/debug/data/PokeCube-v1/train.h5",
+  "records": [
+    {
+      "trajectory": "traj_0",
+      "source_id": 0,
+      "original_steps": 116,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_1",
+      "source_id": 5,
+      "original_steps": 105,
+      "trimmed_steps": 105,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_10",
+      "source_id": 28,
+      "original_steps": 768,
+      "trimmed_steps": 122,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_11",
+      "source_id": 35,
+      "original_steps": 114,
+      "trimmed_steps": 110,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_12",
+      "source_id": 36,
+      "original_steps": 121,
+      "trimmed_steps": 121,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_13",
+      "source_id": 39,
+      "original_steps": 113,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_14",
+      "source_id": 41,
+      "original_steps": 122,
+      "trimmed_steps": 122,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_15",
+      "source_id": 42,
+      "original_steps": 114,
+      "trimmed_steps": 114,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_16",
+      "source_id": 43,
+      "original_steps": 115,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_17",
+      "source_id": 47,
+      "original_steps": 117,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_18",
+      "source_id": 50,
+      "original_steps": 510,
+      "trimmed_steps": 119,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_19",
+      "source_id": 53,
+      "original_steps": 113,
+      "trimmed_steps": 110,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_2",
+      "source_id": 6,
+      "original_steps": 109,
+      "trimmed_steps": 109,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_20",
+      "source_id": 54,
+      "original_steps": 113,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_21",
+      "source_id": 60,
+      "original_steps": 115,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_22",
+      "source_id": 65,
+      "original_steps": 121,
+      "trimmed_steps": 118,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_23",
+      "source_id": 68,
+      "original_steps": 113,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_24",
+      "source_id": 70,
+      "original_steps": 117,
+      "trimmed_steps": 117,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_25",
+      "source_id": 71,
+      "original_steps": 111,
+      "trimmed_steps": 107,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_26",
+      "source_id": 72,
+      "original_steps": 116,
+      "trimmed_steps": 114,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_27",
+      "source_id": 74,
+      "original_steps": 1214,
+      "trimmed_steps": 125,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_28",
+      "source_id": 75,
+      "original_steps": 106,
+      "trimmed_steps": 106,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_29",
+      "source_id": 80,
+      "original_steps": 163,
+      "trimmed_steps": 119,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_3",
+      "source_id": 9,
+      "original_steps": 107,
+      "trimmed_steps": 107,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_30",
+      "source_id": 83,
+      "original_steps": 107,
+      "trimmed_steps": 107,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_31",
+      "source_id": 84,
+      "original_steps": 214,
+      "trimmed_steps": 118,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_32",
+      "source_id": 87,
+      "original_steps": 118,
+      "trimmed_steps": 116,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_33",
+      "source_id": 89,
+      "original_steps": 109,
+      "trimmed_steps": 109,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_34",
+      "source_id": 90,
+      "original_steps": 121,
+      "trimmed_steps": 117,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_35",
+      "source_id": 91,
+      "original_steps": 112,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_36",
+      "source_id": 92,
+      "original_steps": 126,
+      "trimmed_steps": 126,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_37",
+      "source_id": 93,
+      "original_steps": 110,
+      "trimmed_steps": 110,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_38",
+      "source_id": 94,
+      "original_steps": 594,
+      "trimmed_steps": 120,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_39",
+      "source_id": 97,
+      "original_steps": 115,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_4",
+      "source_id": 10,
+      "original_steps": 118,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_40",
+      "source_id": 98,
+      "original_steps": 112,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_41",
+      "source_id": 99,
+      "original_steps": 115,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_42",
+      "source_id": 100,
+      "original_steps": 112,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_43",
+      "source_id": 102,
+      "original_steps": 123,
+      "trimmed_steps": 121,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_44",
+      "source_id": 105,
+      "original_steps": 121,
+      "trimmed_steps": 118,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_45",
+      "source_id": 106,
+      "original_steps": 110,
+      "trimmed_steps": 110,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_46",
+      "source_id": 110,
+      "original_steps": 115,
+      "trimmed_steps": 111,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_47",
+      "source_id": 117,
+      "original_steps": 548,
+      "trimmed_steps": 117,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_48",
+      "source_id": 118,
+      "original_steps": 121,
+      "trimmed_steps": 119,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_49",
+      "source_id": 119,
+      "original_steps": 114,
+      "trimmed_steps": 114,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_5",
+      "source_id": 13,
+      "original_steps": 111,
+      "trimmed_steps": 111,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_50",
+      "source_id": 122,
+      "original_steps": 110,
+      "trimmed_steps": 110,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_51",
+      "source_id": 123,
+      "original_steps": 118,
+      "trimmed_steps": 114,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_52",
+      "source_id": 124,
+      "original_steps": 114,
+      "trimmed_steps": 114,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_53",
+      "source_id": 129,
+      "original_steps": 956,
+      "trimmed_steps": 124,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_54",
+      "source_id": 130,
+      "original_steps": 623,
+      "trimmed_steps": 124,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_55",
+      "source_id": 131,
+      "original_steps": 819,
+      "trimmed_steps": 119,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_56",
+      "source_id": 132,
+      "original_steps": 110,
+      "trimmed_steps": 110,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_57",
+      "source_id": 133,
+      "original_steps": 111,
+      "trimmed_steps": 109,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_58",
+      "source_id": 135,
+      "original_steps": 109,
+      "trimmed_steps": 109,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_59",
+      "source_id": 137,
+      "original_steps": 109,
+      "trimmed_steps": 105,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_6",
+      "source_id": 16,
+      "original_steps": 107,
+      "trimmed_steps": 107,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_60",
+      "source_id": 138,
+      "original_steps": 121,
+      "trimmed_steps": 118,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_61",
+      "source_id": 139,
+      "original_steps": 336,
+      "trimmed_steps": 120,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_62",
+      "source_id": 141,
+      "original_steps": 1194,
+      "trimmed_steps": 120,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_63",
+      "source_id": 142,
+      "original_steps": 109,
+      "trimmed_steps": 109,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_64",
+      "source_id": 144,
+      "original_steps": 104,
+      "trimmed_steps": 104,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_65",
+      "source_id": 148,
+      "original_steps": 115,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_66",
+      "source_id": 149,
+      "original_steps": 110,
+      "trimmed_steps": 110,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_67",
+      "source_id": 150,
+      "original_steps": 108,
+      "trimmed_steps": 108,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_68",
+      "source_id": 151,
+      "original_steps": 112,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_69",
+      "source_id": 154,
+      "original_steps": 113,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_7",
+      "source_id": 17,
+      "original_steps": 114,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_70",
+      "source_id": 155,
+      "original_steps": 116,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_71",
+      "source_id": 158,
+      "original_steps": 146,
+      "trimmed_steps": 117,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_72",
+      "source_id": 159,
+      "original_steps": 112,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_73",
+      "source_id": 161,
+      "original_steps": 116,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_74",
+      "source_id": 165,
+      "original_steps": 125,
+      "trimmed_steps": 125,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_75",
+      "source_id": 167,
+      "original_steps": 186,
+      "trimmed_steps": 117,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_76",
+      "source_id": 170,
+      "original_steps": 913,
+      "trimmed_steps": 120,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_77",
+      "source_id": 172,
+      "original_steps": 128,
+      "trimmed_steps": 124,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_78",
+      "source_id": 173,
+      "original_steps": 115,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_79",
+      "source_id": 174,
+      "original_steps": 117,
+      "trimmed_steps": 117,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_8",
+      "source_id": 18,
+      "original_steps": 1087,
+      "trimmed_steps": 118,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_80",
+      "source_id": 175,
+      "original_steps": 109,
+      "trimmed_steps": 109,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_81",
+      "source_id": 178,
+      "original_steps": 113,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_82",
+      "source_id": 180,
+      "original_steps": 110,
+      "trimmed_steps": 109,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_83",
+      "source_id": 181,
+      "original_steps": 115,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_84",
+      "source_id": 185,
+      "original_steps": 116,
+      "trimmed_steps": 114,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_85",
+      "source_id": 187,
+      "original_steps": 126,
+      "trimmed_steps": 123,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_86",
+      "source_id": 188,
+      "original_steps": 113,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_87",
+      "source_id": 189,
+      "original_steps": 116,
+      "trimmed_steps": 114,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_88",
+      "source_id": 194,
+      "original_steps": 127,
+      "trimmed_steps": 124,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_89",
+      "source_id": 195,
+      "original_steps": 116,
+      "trimmed_steps": 116,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_9",
+      "source_id": 25,
+      "original_steps": 417,
+      "trimmed_steps": 119,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_90",
+      "source_id": 196,
+      "original_steps": 850,
+      "trimmed_steps": 124,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_91",
+      "source_id": 197,
+      "original_steps": 115,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_92",
+      "source_id": 198,
+      "original_steps": 116,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_93",
+      "source_id": 205,
+      "original_steps": 109,
+      "trimmed_steps": 109,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_94",
+      "source_id": 206,
+      "original_steps": 118,
+      "trimmed_steps": 115,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_95",
+      "source_id": 208,
+      "original_steps": 115,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_96",
+      "source_id": 210,
+      "original_steps": 116,
+      "trimmed_steps": 113,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_97",
+      "source_id": 211,
+      "original_steps": 483,
+      "trimmed_steps": 120,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_98",
+      "source_id": 213,
+      "original_steps": 117,
+      "trimmed_steps": 117,
+      "terminal_success": true
+    },
+    {
+      "trajectory": "traj_99",
+      "source_id": 217,
+      "original_steps": 112,
+      "trimmed_steps": 112,
+      "terminal_success": true
+    }
+  ]
+}

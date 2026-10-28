@@ -1,5 +1,7 @@
 # RoSE
 
+ManiSkill 论文 baseline 的验证结果、完整参数与启动命令见 [BASELINE_REPRODUCTION.md](BASELINE_REPRODUCTION.md)。
+
 RoSE is a unified MAP/IP framework for ManiSkill, LIBERO/LeRobot, and Franka
 workflows. The simulator and robot projects are external integrations; they
 are not vendored into `third_party/`.

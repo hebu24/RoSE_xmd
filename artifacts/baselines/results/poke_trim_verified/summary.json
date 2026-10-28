@@ -1,0 +1,105 @@
+{
+  "status": "target_met_preprocessed",
+  "eval_count": 40,
+  "top3": [
+    {
+      "iteration": 155000,
+      "success_once": 0.775,
+      "return": 36.2375,
+      "episode_len": 160.0,
+      "reward": 0.226484375,
+      "success_at_end": 0.6875
+    },
+    {
+      "iteration": 170000,
+      "success_once": 0.7375,
+      "return": 38.1375,
+      "episode_len": 160.0,
+      "reward": 0.238359375,
+      "success_at_end": 0.7
+    },
+    {
+      "iteration": 180000,
+      "success_once": 0.725,
+      "return": 36.725,
+      "episode_len": 160.0,
+      "reward": 0.22953125000000002,
+      "success_at_end": 0.7125
+    }
+  ],
+  "top3_mean": 0.7458333333333332,
+  "last": {
+    "iteration": 200000,
+    "success_once": 0.7,
+    "return": 36.075,
+    "episode_len": 160.0,
+    "reward": 0.22546875000000002,
+    "success_at_end": 0.6875
+  },
+  "training_bins": [
+    {
+      "updates": [
+        0,
+        25000
+      ],
+      "mean_train_loss": 0.030788731046020985,
+      "mean_success": 0.255
+    },
+    {
+      "updates": [
+        25000,
+        50000
+      ],
+      "mean_train_loss": 0.0060219785738736395,
+      "mean_success": 0.3675
+    },
+    {
+      "updates": [
+        50000,
+        75000
+      ],
+      "mean_train_loss": 0.003901511031202972,
+      "mean_success": 0.5125
+    },
+    {
+      "updates": [
+        75000,
+        100000
+      ],
+      "mean_train_loss": 0.0025104122743941845,
+      "mean_success": 0.5775
+    },
+    {
+      "updates": [
+        100000,
+        125000
+      ],
+      "mean_train_loss": 0.0017290010621072724,
+      "mean_success": 0.6425
+    },
+    {
+      "updates": [
+        125000,
+        150000
+      ],
+      "mean_train_loss": 0.0010587475667125546,
+      "mean_success": 0.62
+    },
+    {
+      "updates": [
+        150000,
+        175000
+      ],
+      "mean_train_loss": 0.0006159267110633664,
+      "mean_success": 0.6875
+    },
+    {
+      "updates": [
+        175000,
+        200000
+      ],
+      "mean_train_loss": 0.0004460876999470216,
+      "mean_success": 0.7025
+    }
+  ]
+}

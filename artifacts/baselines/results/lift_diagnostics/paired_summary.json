@@ -1,0 +1,27 @@
+{
+  "checkpoint_iteration": 150000,
+  "same_initial_states_across_seeds": true,
+  "action_horizon_ablation": [
+    {
+      "seed": 0,
+      "episodes": 16,
+      "horizon": 220,
+      "act8": 0.75,
+      "act4": 0.8125
+    },
+    {
+      "seed": 1,
+      "episodes": 16,
+      "horizon": 220,
+      "act8": 0.8125,
+      "act4": 0.625
+    },
+    {
+      "seed": 2,
+      "episodes": 16,
+      "horizon": 220,
+      "act8": 0.6875,
+      "act4": 0.5
+    }
+  ]
+}

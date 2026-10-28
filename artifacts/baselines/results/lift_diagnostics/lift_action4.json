@@ -1,0 +1,586 @@
+{
+  "task": "LiftPegUpright-v1",
+  "checkpoint": "runs/LiftPegUpright-v1_dp_r2_spatial_seed1_h220_200000/checkpoints/best_eval_success_once.pt",
+  "checkpoint_iteration": 150000,
+  "spatial": true,
+  "episodes": 16,
+  "horizons": [
+    220
+  ],
+  "act_horizon": 4,
+  "seeds": [
+    {
+      "policy_seed": 0,
+      "first_success_step": [
+        151,
+        165,
+        -1,
+        215,
+        187,
+        162,
+        156,
+        165,
+        -1,
+        158,
+        155,
+        192,
+        169,
+        171,
+        146,
+        -1
+      ],
+      "by_horizon": {
+        "220": {
+          "success_once": 0.8125,
+          "success_at_end": 0.5
+        }
+      },
+      "diagnostics": {
+        "220": [
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": false,
+            "upright_ever": false,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": false,
+            "height_ok_ever": true,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": true,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": true,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": false,
+            "upright_ever": false,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          }
+        ]
+      }
+    },
+    {
+      "policy_seed": 1,
+      "first_success_step": [
+        -1,
+        143,
+        -1,
+        162,
+        181,
+        -1,
+        -1,
+        178,
+        156,
+        155,
+        -1,
+        199,
+        180,
+        171,
+        -1,
+        147
+      ],
+      "by_horizon": {
+        "220": {
+          "success_once": 0.625,
+          "success_at_end": 0.5
+        }
+      },
+      "diagnostics": {
+        "220": [
+          {
+            "grasped_ever": false,
+            "upright_ever": false,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": false,
+            "upright_ever": false,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": true,
+            "upright_end": true,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": false,
+            "upright_ever": false,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": true,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": false,
+            "height_ok_ever": true,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": true,
+            "upright_end": true,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          }
+        ]
+      }
+    },
+    {
+      "policy_seed": 2,
+      "first_success_step": [
+        -1,
+        -1,
+        -1,
+        153,
+        186,
+        152,
+        -1,
+        156,
+        -1,
+        159,
+        -1,
+        175,
+        198,
+        166,
+        -1,
+        -1
+      ],
+      "by_horizon": {
+        "220": {
+          "success_once": 0.5,
+          "success_at_end": 0.25
+        }
+      },
+      "diagnostics": {
+        "220": [
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": true,
+            "upright_end": true,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": false,
+            "upright_ever": false,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": true,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": false,
+            "upright_ever": false,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": true,
+            "upright_end": false,
+            "height_ok_end": true,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": false,
+            "grasped_end": true,
+            "upright_end": true,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": true,
+            "height_ok_end": true,
+            "physical_vertical_end": true
+          },
+          {
+            "grasped_ever": true,
+            "upright_ever": true,
+            "height_ok_ever": true,
+            "physical_vertical_ever": true,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          },
+          {
+            "grasped_ever": false,
+            "upright_ever": false,
+            "height_ok_ever": false,
+            "physical_vertical_ever": false,
+            "grasped_end": false,
+            "upright_end": false,
+            "height_ok_end": false,
+            "physical_vertical_end": false
+          }
+        ]
+      }
+    }
+  ]
+}
