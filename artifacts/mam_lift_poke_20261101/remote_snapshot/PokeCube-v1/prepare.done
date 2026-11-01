@@ -1,0 +1,20 @@
+{
+  "supervisor_pid": 2785220,
+  "gpu": "1",
+  "task": "PokeCube-v1",
+  "state": "DONE",
+  "stage": "prepare",
+  "updated": "2026-10-31T19:25:54.765437-04:00",
+  "pid": 2785221,
+  "argv": [
+    "/home/hebu/code/RoSE_xmd/.venv/bin/python",
+    "/home/hebu/code/RoSE_xmd/scripts/mam_lift_poke_20261101/prepare.py",
+    "/home/hebu/code/RoSE_xmd/outputs/baselines/md20261028/local_collection/PokeCube-v1/PokeCube-v1/motionplanning/trajectory.rgb.pd_ee_pose.physx_cpu.h5",
+    "/home/hebu/code/RoSE_xmd/outputs/mam_lift_poke_20261101/PokeCube-v1/data",
+    "--task",
+    "PokeCube-v1",
+    "--maniskill",
+    "/home/hebu/code/ManiSkill"
+  ],
+  "returncode": 0
+}

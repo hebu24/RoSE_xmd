@@ -1,0 +1,16 @@
+{
+  "supervisor_pid": 2785220,
+  "gpu": "1",
+  "task": "PokeCube-v1",
+  "state": "RUNNING",
+  "stage": "stpm_train",
+  "updated": "2026-10-31T19:28:11.434653-04:00",
+  "pid": 2787988,
+  "argv": [
+    "/home/hebu/code/RoSE_xmd/.venv/bin/python",
+    "/home/hebu/code/RoSE_xmd/scripts/mam_lift_poke_20261101/STPM/train_STPM.py",
+    "--config",
+    "/home/hebu/code/RoSE_xmd/outputs/mam_lift_poke_20261101/PokeCube-v1/stpm_config.yaml"
+  ],
+  "returncode": 0
+}
