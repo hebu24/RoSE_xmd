@@ -1,0 +1,22 @@
+{
+  "LiftPegUpright-v1": {
+    "count": 640,
+    "unique_seeds": 640,
+    "seed_min": 290000,
+    "seed_max": 290717,
+    "files": {
+      "trajectory.json": "5f97ab233c086c742a08226e89a31fb7d9310c9565f293342156843c69dde841",
+      "trajectory.h5": "ca8231f2c4e2e982dc31cbef04b5549655361e6de0e9bfcb62f054f970aaba8a"
+    }
+  },
+  "PokeCube-v1": {
+    "count": 640,
+    "unique_seeds": 640,
+    "seed_min": 290000,
+    "seed_max": 290695,
+    "files": {
+      "trajectory.json": "065a34101fd4f42be5d66cb358d781a24aadd15a787576d8c5e4cf3f88eea2bd",
+      "trajectory.h5": "bbc152cdd178a8e5c846ff048e517835a86ba6ea91729c849f84a6d6b51d053d"
+    }
+  }
+}
