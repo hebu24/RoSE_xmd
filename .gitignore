@@ -33,3 +33,5 @@ events.out.tfevents.*
 *.egg-info/
 .uv-cache/
 .matplotlib/
+# Matplotlib font caches copied into experiment snapshots.
+**/matplotlib/fontlist-v*.json
