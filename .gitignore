@@ -35,3 +35,7 @@ events.out.tfevents.*
 .matplotlib/
 # Matplotlib font caches copied into experiment snapshots.
 **/matplotlib/fontlist-v*.json
+
+# Local LIBERO runtime copies and environment installation logs.
+/artifacts/libero_runtime_*/
+/artifacts/libero_deployment_*/*.log
