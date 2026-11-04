@@ -708,6 +708,8 @@ if __name__ == "__main__":
     print("Debug printing a sample from the dataset...")
     dataset.debug_print_sample(debug_sample_idx)
     
+    if len(dataset) < args.batch_size:
+        raise ValueError(f"Dataset has {len(dataset)} samples, fewer than batch {args.batch_size}")
     sampler = RandomSampler(dataset, replacement=False)
     batch_sampler = BatchSampler(sampler, batch_size=args.batch_size, drop_last=True)
     batch_sampler = IterationBasedBatchSampler(batch_sampler, args.total_iters)

@@ -1,0 +1,117 @@
+[
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028/stpm_smoke/checkpoints/reward_final.pt",
+    "bytes": 711619577,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028/stpm_smoke/checkpoints/reward_best.pt",
+    "bytes": 711619135,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028/runs/ip_smoke/checkpoints/best_eval_success_at_end.pt",
+    "bytes": 412891263,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028/runs/ip_smoke/checkpoints/latest.pt",
+    "bytes": 1001448667,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028/runs/ip_smoke/checkpoints/top_2.pt",
+    "bytes": 412848283,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028/runs/ip_smoke/checkpoints/best_eval_success_once.pt",
+    "bytes": 412890215,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_debug_20261101/runs/latest_fixed20/checkpoints/top_300000.pt",
+    "bytes": 412883479,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_debug_20261101/runs/latest_fixed20/checkpoints/best_eval_success_at_end.pt",
+    "bytes": 412891263,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_debug_20261101/runs/latest_fixed20/checkpoints/best_eval_success_once.pt",
+    "bytes": 412890215,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_debug_20261101/runs/latest_stpm20_v2/checkpoints/top_300000.pt",
+    "bytes": 412883479,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_debug_20261101/runs/latest_stpm20_v2/checkpoints/best_eval_success_at_end.pt",
+    "bytes": 412891263,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_debug_20261101/runs/latest_stpm20_v2/checkpoints/best_eval_success_once.pt",
+    "bytes": 412890215,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/dit_stc_20261102/PickCube-v1/runs/dit_smoke/checkpoints/latest.pt",
+    "bytes": 999762922,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/dit_stc_20261102/PickCube-v1/runs/dit_smoke/checkpoints/top_2.pt",
+    "bytes": 412202579,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/dit_stc_20261102/PickCube-v1/runs/stc_smoke/checkpoints/top_0.pt",
+    "bytes": 415041107,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/stpm/rollout_smoke/checkpoints/reward_final.pt",
+    "bytes": 711614137,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/stpm/rollout_smoke/checkpoints/reward_latest.pt",
+    "bytes": 711614579,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/stpm/rollout_smoke/checkpoints/reward_step_000000_loss_0.076.pt",
+    "bytes": 711621715,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/stpm/rollout_smoke/checkpoints/reward_best.pt",
+    "bytes": 711613695,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/runs/mam_smoke_mixed_complete/checkpoints/best_eval_success_at_end.pt",
+    "bytes": 15566943,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/runs/mam_smoke_mixed_complete/checkpoints/best_eval_success_once.pt",
+    "bytes": 15566471,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/runs/mam_smoke_random_mask_complete/checkpoints/best_eval_success_at_end.pt",
+    "bytes": 15566943,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/tmp/maniskill/runs/mam_smoke_random_mask_complete/checkpoints/best_eval_success_once.pt",
+    "bytes": 15566471,
+    "reason": "obsolete completed smoke or evaluation-only checkpoint copy"
+  }
+]

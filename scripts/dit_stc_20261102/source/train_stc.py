@@ -25,7 +25,7 @@ from diffusers.optimization import get_scheduler
 from diffusers.schedulers.scheduling_ddpm import DDPMScheduler
 from diffusers.training_utils import EMAModel
 from gymnasium import spaces
-from stc_obs import FlattenRGBDObservationWrapper
+from ordered_obs import FlattenRGBDObservationWrapper
 from torch.utils.data.dataloader import DataLoader
 from torch.utils.data.dataset import Dataset
 from torch.utils.data.sampler import BatchSampler, RandomSampler
@@ -1035,6 +1035,8 @@ if __name__ == "__main__":
     print("Debug printing a sample from the dataset...")
     dataset.debug_print_sample(debug_sample_idx)
     
+    if len(dataset) < args.batch_size:
+        raise ValueError(f"Dataset has {len(dataset)} samples, fewer than batch {args.batch_size}")
     sampler = RandomSampler(dataset, replacement=False)
     batch_sampler = BatchSampler(sampler, batch_size=args.batch_size, drop_last=True)
     batch_sampler = IterationBasedBatchSampler(batch_sampler, args.total_iters)
@@ -1121,7 +1123,8 @@ if __name__ == "__main__":
     agent.train()
     pbar = tqdm(total=args.total_iters)
     last_tick = time.time()
-    for iteration, data_batch in enumerate(train_dataloader):
+    # Labels count completed optimizer updates, as in the DP/MAM trainers.
+    for iteration, data_batch in enumerate(train_dataloader, start=1):
         timings["data_loading"] += time.time() - last_tick
 
         # move batch to target device
@@ -1164,9 +1167,10 @@ if __name__ == "__main__":
         pbar.set_postfix({"loss": total_loss.item()})
         last_tick = time.time()
 
-    envs.close()
-    writer.close()
-    log_metrics(args.total_iters)
-
+    assert iteration == args.total_iters, (iteration, args.total_iters)
+    # Retain the actual final update even when total_iters is not a save multiple.
+    if args.save_freq is None or args.save_freq <= 0 or iteration % args.save_freq != 0:
+        save_ckpt(run_name, "latest")
+    pbar.close()
     envs.close()
     writer.close()

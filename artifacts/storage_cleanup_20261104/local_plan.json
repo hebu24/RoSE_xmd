@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/paper_suite_validation/PickCube-v1/fig4_data/eval.h5",
+    "bytes": 32783538,
+    "sha256": "17055444bd4bf06065f66227c2618f8ac021bac07d78a9d6eeb5a375fe6412b9",
+    "reason": "Completed preprocessing smoke; formal Figure4 regenerates from retained source"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/paper_suite_validation/PickCube-v1/fig4_data/combined.h5",
+    "bytes": 74308391,
+    "sha256": "c8380d7bdbf98b8c60b5d7066503b637e6a43c0fa6001efa112b2f495f2b3e29",
+    "reason": "Completed preprocessing smoke; formal Figure4 regenerates from retained source"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/paper_suite_validation/PickCube-v1/fig4_data/train.h5",
+    "bytes": 41522893,
+    "sha256": "8533dc51d9ac7575fed1982e53976ec0c1a1a9b51e8c2e9ee643be5f25a1c6c6",
+    "reason": "Completed preprocessing smoke; formal Figure4 regenerates from retained source"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/paper_suite_validation/PickCube-v1/mask_data/orientation_7of15/eval.h5",
+    "bytes": 0,
+    "symlink_target": "orientation_7of15_onedemo_orientation-s0-r0.466667-mix1_59fff4210a_eval.h5",
+    "reason": "Local link to obsolete validation data"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/paper_suite_validation/PickCube-v1/mask_data/orientation_7of15/orientation_7of15_onedemo_orientation-s0-r0.466667-mix1_59fff4210a_eval.h5",
+    "bytes": 34183107,
+    "sha256": "c40f6b4c3888148764a74c904b4887ba7d98bcb660eb69574860979548557786",
+    "reason": "Completed preprocessing smoke; formal Figure4 regenerates from retained source"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/paper_suite_validation/PickCube-v1/mask_data/orientation_7of15/train.h5",
+    "bytes": 0,
+    "symlink_target": "orientation_7of15_onedemo_orientation-s0-r0.466667-mix1_59fff4210a_train.h5",
+    "reason": "Local link to obsolete validation data"
+  },
+  {
+    "path": "/home/hebu/code/mam/RoSE_xmd/outputs/paper_suite_validation/PickCube-v1/mask_data/orientation_7of15/orientation_7of15_onedemo_orientation-s0-r0.466667-mix1_59fff4210a_train.h5",
+    "bytes": 43273837,
+    "sha256": "73479d7bd9e6c2c917ff286c449427dd715db87b8aef66f6717aa416bf9fb339",
+    "reason": "Completed preprocessing smoke; formal Figure4 regenerates from retained source"
+  }
+]

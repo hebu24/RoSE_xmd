@@ -59,7 +59,7 @@ def policy(method, smoke=False):
     data = a.mam_work/'data' if method == 'stc' else work/'raw_data'
     cfg = dict(env_id=a.task, exp_name=tag, seed=1, cuda=True, track=False, capture_video=False,
         demo_path=str(data/'train.h5'), eval_demo_path=str(data/'eval.h5'),
-        eval_demo_metadata_path=str(data/'eval.json'), num_demos=1 if smoke else 500,
+        eval_demo_metadata_path=str(data/'eval.json'), num_demos=(1 if method=='stc' else 8) if smoke else 500,
         num_eval_demos=1 if smoke else (20 if method=='stc' else 100),
         num_eval_episodes=1 if smoke else (20 if method=='stc' else 100), num_eval_envs=1,
         total_iters=2 if smoke else 300000, batch_size=128, lr=5e-5, noise_model='Transformer',
@@ -73,7 +73,6 @@ def policy(method, smoke=False):
     child_env = dict(env)
     if method == 'stc':
         cfg['action_norm_path'] = str(data/'train.h5')
-        child_env['STC_NORM_H5'] = str(data/'train.h5')
     cmd = [sys.executable, str(HERE/'source'/('train_stc.py' if method=='stc' else 'train_dp.py'))]
     for k,v in cfg.items():
         flag = k.replace('_', '-')
@@ -92,7 +91,7 @@ def policy(method, smoke=False):
             'Fresh data; raw DiT split shares MAM/STC source IDs, unlike prior DP640 split',
             'Synchronous evaluation; STC one env instead of historical 4 ranks x 5 envs',
             'STC uses existing flattened whole-trajectory conditioning source; MAM window/STPM shell vars are not consumed by this trainer',
-            'STC online state normalized to match preprocessed training state',
+            'STC uses raw proprioception offline and online, matching the existing subgoal trainer; ignores extra normalized obs/state field',
             'Bounded latest+Top3+best storage rather than deleting all but best']}, indent=2))
     run(tag, cmd, child_env)
 

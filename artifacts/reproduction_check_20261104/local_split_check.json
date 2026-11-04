@@ -1,0 +1,8 @@
+{
+  "task": "PickCube-v1",
+  "manifest": "outputs/dit_stc_20261102/PickCube-v1/raw_data/manifest.json",
+  "train_sources": 500,
+  "held_out_sources": 100,
+  "overlap": 0,
+  "normalization": "Raw state/actions; DiT fits action normalization on its 500 training demonstrations only."
+}

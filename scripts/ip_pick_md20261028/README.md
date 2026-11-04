@@ -2,6 +2,35 @@
 
 用户已确认本机为RTX4070 Laptop 8GB，并明确接受单卡适配、重新训练STPM、记录与历史设置的差异。参考 `docs/codex/实验训练指令汇总_20261028.md` 的IP/MAM-Aug，**不使用RePaint/inpainting**。
 
+## 2026-11-02 归档：近似恢复，继续下一项实验
+
+用户接受本轮结果作为近似恢复并转向DiT/STC，不再为追求90.33%而重跑Pick IP。修复STPM在线字段映射后，同一300k EMA权重100回合success_once=**89%**、success_at_end=83%、CE(all)=0.028189；原映射为0%。论文90.33%是训练期间Top-3，本次89%是最终单点，不能混为严格复现。10k/15k/20k保留权重复评为65%/75%/83%。完整证据见 [debug README](../ip_pick_debug_20261101/README.md)。
+
+### 复现89%单点的命令
+
+复用已保存的500-demo正式IP权重和重新训练的STPM，使用新tag避免覆盖：
+
+```bash
+cd /home/hebu/code/mam/RoSE_xmd
+/tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python scripts/ip_pick_debug_20261101/run_eval.py \
+  --checkpoint latest.pt --mode fixed --sources 20 --tag pick_ip300k_fixed100_reproduce
+```
+
+该命令为20源×5mask共100回合，seed1、horizon160，结果在 `outputs/ip_pick_debug_20261101/runs/pick_ip300k_fixed100_reproduce/eval_metrics.jsonl`。对应权重 `outputs/ip_pick_md20261028/runs/PickCube_ip500_single128_md300k/checkpoints/latest.pt`；STPM为 `outputs/ip_pick_md20261028/stpm/checkpoints/reward_best.pt`。既有实测run是 `latest_fixed100`。
+
+### 从头重训IP（仅供以后复现，当前不执行）
+
+复用同一数据/STPM，按原500-demo、batch128、300k配置从头训练，评估从开始即修复映射：
+
+```bash
+/tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python scripts/ip_pick_debug_20261101/train_fixed.py \
+  --tag PickCube_ip500_fixed_retrain --execute
+```
+
+去掉 `--execute` 只打印命令。该训练的新Top-3尚未测得，不保证等于本轮历史权重的89%。STPM重训配置和数据来源见下方原记录；**不要直接运行旧pipeline当作已修复版本**。
+
+## 原训练流程记录（已完成）
+
 ## 实际流程
 
 工作目录 `outputs/ip_pick_md20261028/`。后台supervisor按顺序执行：
@@ -37,7 +66,7 @@ seed1；有效batch128，单进程；lr5e-5；AdamW betas0.95/0.999、wd1e-6；5
 
 ## 启动与查看
 
-当前队列已运行，勿重复启动。首次启动需先完成独立replay；pipeline接收本机replay PID，结束后验证源文件并继续。已完成阶段有`.done`标记，未完成的IP run拒绝覆盖。
+以下为旧队列历史启动方式，已完成且其在线STPM映射存在已修复的问题；新复现使用上方命令。首次启动需先完成独立replay；pipeline接收本机replay PID，结束后验证源文件并继续。已完成阶段有`.done`标记，未完成的IP run拒绝覆盖。
 
 ```bash
 /tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python scripts/ip_pick_md20261028/pipeline.py --replay-pid <PID>
@@ -46,6 +75,6 @@ tail -n 5 outputs/ip_pick_md20261028/stpm_train.log
 tail -n 5 outputs/ip_pick_md20261028/PickCube_ip500_single128_md300k.log
 ```
 
-训练数据/历史权重未覆盖。`stpm_smoke/`和`runs/ip_smoke/`不能用于正式结果。正式成功率读取 `runs/PickCube_ip500_single128_md300k/eval_metrics.jsonl`；Top-3权重记录 `top3.json`。按success_once的Top-3均值对照旧记录Pick IP 90.33%，另列最佳、最终、分mask和CE(all)；CE(success)不得混用。尚无正式策略成功率。
+训练数据/历史权重未覆盖。`stpm_smoke/`和`runs/ip_smoke/`不能用于正式结果。正式成功率读取 `runs/PickCube_ip500_single128_md300k/eval_metrics.jsonl`；Top-3权重记录 `top3.json`。按success_once的Top-3均值对照旧记录Pick IP 90.33%，另列最佳、最终、分mask和CE(all)；CE(success)不得混用。旧60次指标受STPM映射错误影响，最新有效结果见顶部。
 
 本轮启动核实：supervisor PID2861546；正式STPM PID2861904，已观察到40次以上真实GPU更新（约1.37s/update，按当前速度100k约38小时，另加验证/保存时间）。IP完整batch128 smoke显存约5.4GB，无需梯度累积。实时状态以status.json为准，PID和速度仅作启动时记录。
