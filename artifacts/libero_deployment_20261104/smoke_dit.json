@@ -1,0 +1,8 @@
+{
+  "model": "dit",
+  "loss": 1.1222007274627686,
+  "parameters": 283664295,
+  "peak_cuda_bytes": 5701310976,
+  "batch": 2,
+  "microbatch": 1
+}

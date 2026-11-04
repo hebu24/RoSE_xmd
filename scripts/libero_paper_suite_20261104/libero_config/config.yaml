@@ -1,0 +1,7 @@
+{
+  "benchmark_root": "/home/hebu/code/RoSE_xmd/.venv-libero/lib/python3.12/site-packages/libero/libero",
+  "bddl_files": "/home/hebu/code/RoSE_xmd/.venv-libero/lib/python3.12/site-packages/libero/libero/bddl_files",
+  "init_states": "/home/hebu/code/RoSE_xmd/.venv-libero/lib/python3.12/site-packages/libero/libero/init_files",
+  "datasets": "/home/hebu/code/RoSE_xmd/data/libero_paper_20261104",
+  "assets": "/home/hebu/code/RoSE_xmd/data/libero_paper_20261104/assets"
+}

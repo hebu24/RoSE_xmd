@@ -1,0 +1,8 @@
+{
+  "native_resume_steps": [
+    3,
+    4
+  ],
+  "checkpoint": "/home/hebu/code/RoSE_xmd/outputs/libero_resume_smoke_20261104/phase1/checkpoints/000002",
+  "full_size_ip": true
+}

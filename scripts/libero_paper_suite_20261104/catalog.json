@@ -1,0 +1,56 @@
+{
+  "scope": "Main paper only; supplementary implementation details inform main-paper protocols, no extra ablations",
+  "root": "/home/hebu/code/RoSE_xmd",
+  "targets": {
+    "dp": {
+      "sr": 60
+    },
+    "dit": {
+      "sr": 59.67
+    },
+    "stc": {
+      "sr": 50.67,
+      "ce": 0.06
+    },
+    "ip_refmix": {
+      "sr": 64.67,
+      "ce": 0.045
+    },
+    "baseline_repaint": {
+      "sr": 51.33,
+      "ce": 0.026
+    }
+  },
+  "lanes": {
+    "0": [
+      "stpm_task0",
+      "stpm_task1",
+      "stpm_task2",
+      "stpm_task3",
+      "stpm_task4",
+      "dp",
+      "stc"
+    ],
+    "1": [
+      "stpm_task5",
+      "stpm_task6",
+      "stpm_task7",
+      "stpm_task8",
+      "stpm_task9",
+      "dit",
+      "ip_random",
+      "ip_refmix"
+    ]
+  },
+  "evaluations": "Fixed50 every checkpoint; paired baseline RePaint every checkpoint; retainedTop3/latest all100 supplementary protocol audit; IP125k RePaint historical diagnostic",
+  "differences": [
+    "LeRobot0.5.2 snapshot vs historical0.5.1",
+    "Single GPU microbatch with global128/96; BatchNorm differs from4GPU per-rank32/24",
+    "Historical data unavailable; downloaded immutable v3 revision and new deterministic per-source masks",
+    "STPM newly trained d768/l8/h12/obs6/gap2 seed42;10000steps batch32 LR1e-4 are current defaults, historical budget unverified",
+    "IP90k random stage uses180k cosine schedule; historical first-stage scheduler not recoverable",
+    "Fixed50 follows MD; full100 audit is separately reported, never pooled",
+    "Synchronous evaluation and Top3+latest retention replace external evaluation/all-checkpoint storage",
+    "Paper baseline RePaint and MD MAM-RePaint remain separate; do not select whichever is closer"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "model": "dp",
+  "loss": 1.1956496238708496,
+  "parameters": 282399271,
+  "peak_cuda_bytes": 5685692928,
+  "batch": 2,
+  "microbatch": 1
+}

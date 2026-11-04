@@ -1,0 +1,141 @@
+{
+  "per_task": [
+    {
+      "task_group": "libero_10",
+      "task_id": 0,
+      "metrics": {
+        "avg_sum_reward": 0.0,
+        "avg_max_reward": 0.0,
+        "pc_success": 0.0,
+        "eval_s": 5.3412017822265625,
+        "eval_ep_s": 5.341202020645142,
+        "video_paths": [],
+        "sum_rewards": [
+          0.0
+        ],
+        "max_rewards": [
+          0.0
+        ],
+        "successes": [
+          false
+        ]
+      }
+    }
+  ],
+  "per_episode": [
+    {
+      "episode_ix": 0,
+      "source_episode_id": 0,
+      "mam_episode_index": 0,
+      "init_state_id": 1,
+      "suite": "libero_10",
+      "task_id": 0,
+      "mask_type": "points",
+      "mask_type_slot": 0,
+      "sum_reward": 0.0,
+      "max_reward": 0.0,
+      "success": false,
+      "ce_l2": 0.7547975215257383,
+      "ce_legacy": 0.37739876076286916,
+      "n_constraints": 255
+    }
+  ],
+  "per_mask_type_success": {
+    "points": 0.0
+  },
+  "per_mask_slot_success": {
+    "0": 0.0
+  },
+  "overall": {
+    "avg_sum_reward": 0.0,
+    "avg_max_reward": 0.0,
+    "pc_success": 0.0,
+    "n_episodes": 1,
+    "eval_s": 6.75577712059021,
+    "eval_ep_s": 6.755777835845947,
+    "video_paths": [],
+    "ce_l2_all": 0.7547975215257383,
+    "ce_l2_success": null,
+    "ce_legacy_all": 0.37739876076286916,
+    "ce_legacy_success": null
+  },
+  "trace_path": "/home/hebu/code/RoSE_xmd/outputs/libero_deployment_smoke_20261104/env_ip_refmix/eval_traces/1793779365887119918_plain_n1.npz",
+  "protocol": {
+    "fixed_episodes": 1,
+    "repaint": false,
+    "baseline": false,
+    "ce_normalization": "training absolute action min/max to[-1,1]",
+    "known_entries": null
+  },
+  "paired_repaint": {
+    "per_task": [
+      {
+        "task_group": "libero_10",
+        "task_id": 0,
+        "metrics": {
+          "avg_sum_reward": 0.0,
+          "avg_max_reward": 0.0,
+          "pc_success": 0.0,
+          "eval_s": 4.044764995574951,
+          "eval_ep_s": 4.044764995574951,
+          "video_paths": [],
+          "sum_rewards": [
+            0.0
+          ],
+          "max_rewards": [
+            0.0
+          ],
+          "successes": [
+            false
+          ]
+        }
+      }
+    ],
+    "per_episode": [
+      {
+        "episode_ix": 0,
+        "source_episode_id": 0,
+        "mam_episode_index": 0,
+        "init_state_id": 1,
+        "suite": "libero_10",
+        "task_id": 0,
+        "mask_type": "points",
+        "mask_type_slot": 0,
+        "sum_reward": 0.0,
+        "max_reward": 0.0,
+        "success": false,
+        "ce_l2": 0.13355033678167005,
+        "ce_legacy": 0.06677516839083503,
+        "n_constraints": 255
+      }
+    ],
+    "per_mask_type_success": {
+      "points": 0.0
+    },
+    "per_mask_slot_success": {
+      "0": 0.0
+    },
+    "overall": {
+      "avg_sum_reward": 0.0,
+      "avg_max_reward": 0.0,
+      "pc_success": 0.0,
+      "n_episodes": 1,
+      "eval_s": 5.009835720062256,
+      "eval_ep_s": 5.009835958480835,
+      "video_paths": [],
+      "ce_l2_all": 0.13355033678167005,
+      "ce_l2_success": null,
+      "ce_legacy_all": 0.06677516839083503,
+      "ce_legacy_success": null
+    },
+    "trace_path": "/home/hebu/code/RoSE_xmd/outputs/libero_deployment_smoke_20261104/env_ip_refmix/eval_traces/1793779370903968097_repaint_n1.npz",
+    "protocol": {
+      "fixed_episodes": 1,
+      "repaint": true,
+      "baseline": false,
+      "ce_normalization": "training absolute action min/max to[-1,1]",
+      "known_entries": null
+    }
+  },
+  "smoke_only": true
+}

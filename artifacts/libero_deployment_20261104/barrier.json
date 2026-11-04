@@ -1,0 +1,21 @@
+{
+  "time": "2026-11-05T00:03:32.972026+08:00",
+  "ready": false,
+  "states": [
+    {
+      "task": "PickCube-v1",
+      "state": "RUNNING",
+      "stage": "fig4_stpm100"
+    },
+    {
+      "task": "LiftPegUpright-v1",
+      "state": "WAITING_UPSTREAM",
+      "stage": "dit_stc"
+    },
+    {
+      "task": "PokeCube-v1",
+      "state": "WAITING_UPSTREAM",
+      "stage": "dit_stc"
+    }
+  ]
+}

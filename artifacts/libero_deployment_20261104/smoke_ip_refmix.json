@@ -1,0 +1,8 @@
+{
+  "model": "ip_refmix",
+  "loss": 1.1386470794677734,
+  "parameters": 289757719,
+  "peak_cuda_bytes": 5828426240,
+  "batch": 2,
+  "microbatch": 1
+}

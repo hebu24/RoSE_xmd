@@ -1,0 +1,440 @@
+{
+  "dataset": {
+    "repo_id": "local/libero10_500_train",
+    "root": "/home/hebu/code/RoSE_xmd/data/libero_paper_20261104/source/libero10_500_train",
+    "episodes": null,
+    "image_transforms": {
+      "enable": false,
+      "max_num_transforms": 3,
+      "random_order": false,
+      "tfs": {
+        "brightness": {
+          "weight": 1.0,
+          "type": "ColorJitter",
+          "kwargs": {
+            "brightness": [
+              0.8,
+              1.2
+            ]
+          }
+        },
+        "contrast": {
+          "weight": 1.0,
+          "type": "ColorJitter",
+          "kwargs": {
+            "contrast": [
+              0.8,
+              1.2
+            ]
+          }
+        },
+        "saturation": {
+          "weight": 1.0,
+          "type": "ColorJitter",
+          "kwargs": {
+            "saturation": [
+              0.5,
+              1.5
+            ]
+          }
+        },
+        "hue": {
+          "weight": 1.0,
+          "type": "ColorJitter",
+          "kwargs": {
+            "hue": [
+              -0.05,
+              0.05
+            ]
+          }
+        },
+        "sharpness": {
+          "weight": 1.0,
+          "type": "SharpnessJitter",
+          "kwargs": {
+            "sharpness": [
+              0.5,
+              1.5
+            ]
+          }
+        },
+        "affine": {
+          "weight": 1.0,
+          "type": "RandomAffine",
+          "kwargs": {
+            "degrees": [
+              -5.0,
+              5.0
+            ],
+            "translate": [
+              0.05,
+              0.05
+            ]
+          }
+        }
+      }
+    },
+    "revision": null,
+    "use_imagenet_stats": true,
+    "video_backend": "torchcodec",
+    "return_uint8": false,
+    "streaming": false
+  },
+  "env": {
+    "type": "libero",
+    "task": "libero_10",
+    "fps": 30,
+    "features": {
+      "action": {
+        "type": "ACTION",
+        "shape": [
+          7
+        ]
+      },
+      "pixels/agentview_image": {
+        "type": "VISUAL",
+        "shape": [
+          128,
+          128,
+          3
+        ]
+      },
+      "pixels/robot0_eye_in_hand_image": {
+        "type": "VISUAL",
+        "shape": [
+          128,
+          128,
+          3
+        ]
+      },
+      "robot_state/eef/pos": {
+        "type": "STATE",
+        "shape": [
+          3
+        ]
+      },
+      "robot_state/eef/quat": {
+        "type": "STATE",
+        "shape": [
+          4
+        ]
+      },
+      "robot_state/eef/mat": {
+        "type": "STATE",
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "robot_state/gripper/qpos": {
+        "type": "STATE",
+        "shape": [
+          2
+        ]
+      },
+      "robot_state/gripper/qvel": {
+        "type": "STATE",
+        "shape": [
+          2
+        ]
+      },
+      "robot_state/joints/pos": {
+        "type": "STATE",
+        "shape": [
+          7
+        ]
+      },
+      "robot_state/joints/vel": {
+        "type": "STATE",
+        "shape": [
+          7
+        ]
+      }
+    },
+    "features_map": {
+      "action": "action",
+      "robot_state/eef/pos": "observation.state.eef_pos",
+      "robot_state/eef/quat": "observation.state.eef_quat",
+      "robot_state/eef/mat": "observation.state.eef_mat",
+      "robot_state/gripper/qpos": "observation.state.gripper_qpos",
+      "robot_state/gripper/qvel": "observation.state.gripper_qvel",
+      "robot_state/joints/pos": "observation.state.joint_pos",
+      "robot_state/joints/vel": "observation.state.joint_vel",
+      "pixels/agentview_image": "observation.images.image",
+      "pixels/robot0_eye_in_hand_image": "observation.images.image2"
+    },
+    "max_parallel_tasks": 1,
+    "disable_env_checker": true,
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "episode_length": null,
+    "obs_type": "pixels_agent_pos",
+    "render_mode": "rgb_array",
+    "camera_name": "agentview_image,robot0_eye_in_hand_image",
+    "init_states": true,
+    "camera_name_mapping": null,
+    "observation_height": 128,
+    "observation_width": 128,
+    "is_libero_plus": false,
+    "init_state_ids": null,
+    "init_state_ids_by_task": null,
+    "init_state_values": null,
+    "init_state_values_by_task": null,
+    "num_steps_wait": 0,
+    "flip_images": false,
+    "control_mode": "absolute"
+  },
+  "policy": {
+    "type": "mam",
+    "n_obs_steps": 2,
+    "input_features": {
+      "observation.state": {
+        "type": "STATE",
+        "shape": [
+          14
+        ]
+      },
+      "observation.images.image": {
+        "type": "VISUAL",
+        "shape": [
+          3,
+          128,
+          128
+        ]
+      },
+      "observation.images.image2": {
+        "type": "VISUAL",
+        "shape": [
+          3,
+          128,
+          128
+        ]
+      }
+    },
+    "output_features": {
+      "action": {
+        "type": "ACTION",
+        "shape": [
+          7
+        ]
+      }
+    },
+    "device": "cuda",
+    "use_amp": false,
+    "use_peft": false,
+    "push_to_hub": false,
+    "repo_id": null,
+    "private": null,
+    "tags": null,
+    "license": null,
+    "pretrained_path": null,
+    "horizon": 32,
+    "n_action_steps": 15,
+    "normalization_mapping": {
+      "VISUAL": "MEAN_STD",
+      "STATE": "MIN_MAX",
+      "ACTION": "MIN_MAX"
+    },
+    "drop_n_last_frames": 7,
+    "vision_backbone": "resnet18",
+    "resize_shape": null,
+    "crop_ratio": 1.0,
+    "crop_shape": null,
+    "crop_is_random": true,
+    "pretrained_backbone_weights": null,
+    "use_group_norm": false,
+    "spatial_softmax_num_keypoints": 32,
+    "use_separate_rgb_encoder_per_camera": true,
+    "down_dims": [
+      512,
+      1024,
+      2048
+    ],
+    "kernel_size": 5,
+    "n_groups": 8,
+    "diffusion_step_embed_dim": 128,
+    "use_film_scale_modulation": true,
+    "use_language_conditioning": true,
+    "language_tokenizer_name": "/home/hebu/code/ManiSkill/pretrained/clip-vit-base-patch32",
+    "language_seq_len": 30,
+    "language_vocab_size": 49408,
+    "language_embed_dim": 64,
+    "language_output_dim": 32,
+    "language_num_layers": 1,
+    "language_num_heads": 2,
+    "language_dropout": 0.1,
+    "noise_scheduler_type": "DDPM",
+    "num_train_timesteps": 100,
+    "beta_schedule": "squaredcos_cap_v2",
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "prediction_type": "epsilon",
+    "clip_sample": true,
+    "clip_sample_range": 1.0,
+    "num_inference_steps": null,
+    "compile_model": false,
+    "compile_mode": "reduce-overhead",
+    "do_mask_loss_for_padding": true,
+    "use_relative_actions": true,
+    "optimizer_lr": 0.0001,
+    "optimizer_betas": [
+      0.95,
+      0.999
+    ],
+    "optimizer_eps": 1e-08,
+    "optimizer_weight_decay": 1e-06,
+    "scheduler_name": "cosine",
+    "scheduler_warmup_steps": 500,
+    "mas_short_window_horizon": 0,
+    "mas_long_backward_length": 0,
+    "mas_long_forward_length": 64,
+    "mas_long_feature_dim": 128,
+    "loss_mode": "average",
+    "loss_mask_area_weight": 0.2,
+    "inpainting": false,
+    "mam_eval_dataset_repo_id": "local/libero10_100first50_refmix_eval",
+    "mam_eval_dataset_root": "/home/hebu/code/RoSE_xmd/data/libero_paper_20261104/refmix_eval",
+    "mam_eval_episodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "allow_independent_eval_source": true,
+    "stpm_path": null,
+    "stpm_checkpoint_path": null,
+    "stpm_config_path": null,
+    "stpm_paths": {
+      "libero_10/0": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task0",
+      "libero_10/1": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task1",
+      "libero_10/2": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task2",
+      "libero_10/3": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task3",
+      "libero_10/4": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task4",
+      "libero_10/5": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task5",
+      "libero_10/6": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task6",
+      "libero_10/7": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task7",
+      "libero_10/8": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task8",
+      "libero_10/9": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/stpm_task9"
+    },
+    "stpm_checkpoint_paths": null,
+    "stpm_config_paths": null,
+    "use_sc": false,
+    "sc_max_episode_steps": 600
+  },
+  "reward_model": null,
+  "output_dir": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/ip_random",
+  "job_name": "libero_paper_ip_random",
+  "resume": false,
+  "seed": 1000,
+  "cudnn_deterministic": false,
+  "num_workers": 4,
+  "batch_size": 96,
+  "prefetch_factor": 2,
+  "persistent_workers": true,
+  "steps": 180000,
+  "eval_freq": 5000,
+  "log_freq": 200,
+  "tolerance_s": 0.0001,
+  "save_checkpoint": true,
+  "save_freq": 5000,
+  "use_policy_training_preset": true,
+  "optimizer": {
+    "type": "adam",
+    "lr": 0.0001,
+    "weight_decay": 1e-06,
+    "grad_clip_norm": 10.0,
+    "betas": [
+      0.95,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "scheduler": {
+    "type": "diffuser",
+    "num_warmup_steps": 500,
+    "name": "cosine"
+  },
+  "eval": {
+    "n_episodes": 50,
+    "dataset_repo_id": null,
+    "dataset_root": null,
+    "dataset_episodes": null,
+    "batch_size": 1,
+    "use_async_envs": false,
+    "start_seed": 100000
+  },
+  "wandb": {
+    "enable": false,
+    "disable_artifact": false,
+    "project": "lerobot",
+    "entity": null,
+    "notes": null,
+    "run_id": null,
+    "mode": null,
+    "add_tags": true
+  },
+  "peft": null,
+  "overfit_test": false,
+  "num_overfit": 5,
+  "overfit_per_task": false,
+  "num_overfit_per_task": 1,
+  "sample_weighting": null,
+  "rename_map": {},
+  "keep_all_checkpoints_after_step": null
+}

@@ -1,0 +1,46 @@
+{
+  "batch_size": {
+    "historical": 32,
+    "reproduction": 128
+  },
+  "dataset.root": {
+    "historical": "/cephfs/shared/Yanbang/lerobot/mam_lerobot0.5.1/lerobot_mam/data/libero10_mam/libero10_500_refmix_train",
+    "reproduction": "/home/hebu/code/RoSE_xmd/data/libero_paper_20261104/refmix_train"
+  },
+  "env.init_states": {
+    "historical": false,
+    "reproduction": true
+  },
+  "eval.n_episodes": {
+    "historical": 5,
+    "reproduction": 50
+  },
+  "eval_freq": {
+    "historical": 0,
+    "reproduction": 5000
+  },
+  "job_name": {
+    "historical": "libero10_dp_repaint_refmix500_20260911",
+    "reproduction": "libero_paper_dp"
+  },
+  "keep_all_checkpoints_after_step": {
+    "historical": 0,
+    "reproduction": null
+  },
+  "num_workers": {
+    "historical": 8,
+    "reproduction": 4
+  },
+  "output_dir": {
+    "historical": "/tmp/libero10_dp_repaint_refmix500_20260911/train",
+    "reproduction": "/home/hebu/code/RoSE_xmd/outputs/libero_paper_suite_20261104/dp"
+  },
+  "policy.language_tokenizer_name": {
+    "historical": "/cephfs/shared/Yanbang/maniskill/pretrained/clip-vit-base-patch32",
+    "reproduction": "/home/hebu/code/ManiSkill/pretrained/clip-vit-base-patch32"
+  },
+  "prefetch_factor": {
+    "historical": 4,
+    "reproduction": 2
+  }
+}

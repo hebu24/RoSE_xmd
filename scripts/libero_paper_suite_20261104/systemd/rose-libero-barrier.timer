@@ -1,0 +1,10 @@
+[Unit]
+Description=Check simulation dependency barrier every 10 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+Unit=rose-libero-barrier.service
+
+[Install]
+WantedBy=timers.target

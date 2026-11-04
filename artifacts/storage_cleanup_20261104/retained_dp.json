@@ -1,0 +1,80 @@
+{
+  "LiftPegUpright-v1": {
+    "top3": [
+      {
+        "iteration": 270000,
+        "success_once_160": 0.42,
+        "success_once": 0.93,
+        "return": 50.33,
+        "episode_len": 220.0,
+        "reward": 0.22877272727272732,
+        "success_at_end": 0.9
+      },
+      {
+        "iteration": 300000,
+        "success_once_160": 0.42,
+        "success_once": 0.93,
+        "return": 50.39,
+        "episode_len": 220.0,
+        "reward": 0.22904545454545455,
+        "success_at_end": 0.88
+      },
+      {
+        "iteration": 225000,
+        "success_once_160": 0.44,
+        "success_once": 0.92,
+        "return": 51.03,
+        "episode_len": 220.0,
+        "reward": 0.2319545454545454,
+        "success_at_end": 0.86
+      }
+    ],
+    "preserve": [
+      "300000.pt",
+      "best_eval_success_at_end.pt",
+      "best_eval_success_once.pt",
+      "eval_225000.pt",
+      "eval_270000.pt",
+      "eval_300000.pt"
+    ]
+  },
+  "PokeCube-v1": {
+    "top3": [
+      {
+        "iteration": 270000,
+        "success_once_160": 0.74,
+        "success_once": 0.74,
+        "return": 37.93,
+        "episode_len": 160.0,
+        "reward": 0.2370625,
+        "success_at_end": 0.73
+      },
+      {
+        "iteration": 210000,
+        "success_once_160": 0.72,
+        "success_once": 0.72,
+        "return": 35.58,
+        "episode_len": 160.0,
+        "reward": 0.22237499999999996,
+        "success_at_end": 0.66
+      },
+      {
+        "iteration": 285000,
+        "success_once_160": 0.71,
+        "success_once": 0.71,
+        "return": 36.97,
+        "episode_len": 160.0,
+        "reward": 0.23106250000000003,
+        "success_at_end": 0.68
+      }
+    ],
+    "preserve": [
+      "300000.pt",
+      "best_eval_success_at_end.pt",
+      "best_eval_success_once.pt",
+      "eval_210000.pt",
+      "eval_270000.pt",
+      "eval_285000.pt"
+    ]
+  }
+}

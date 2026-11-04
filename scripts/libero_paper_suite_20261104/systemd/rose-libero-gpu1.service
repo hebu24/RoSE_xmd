@@ -1,0 +1,12 @@
+[Unit]
+Description=RoSE LIBERO paper queue GPU 1
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hebu/code/RoSE_xmd
+ExecStart=/home/hebu/code/RoSE_xmd/.venv-libero/bin/python -u /home/hebu/code/RoSE_xmd/scripts/libero_paper_suite_20261104/worker.py --gpu 1
+Restart=no
+
+[Install]
+WantedBy=default.target

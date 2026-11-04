@@ -1,0 +1,161 @@
+--- a/src/lerobot/scripts/lerobot_train.py
++++ b/src/lerobot/scripts/lerobot_train.py
+@@ -282,38 +282,41 @@
+     start_time = time.perf_counter()
+     policy.train()
+ 
+-    # Compute sample weights if a weighter is provided
+-    sample_weights = None
+-    weight_stats = None
+-    if sample_weighter is not None:
+-        sample_weights, weight_stats = sample_weighter.compute_batch_weights(batch)
+-
+-    # Let accelerator handle mixed precision
+-    with accelerator.autocast():
+-        if sample_weights is not None:
+-            # Use per-sample loss for weighted training
+-            # Note: Policies supporting sample weighting must implement forward(batch, reduction="none")
+-            per_sample_loss, output_dict = policy.forward(batch, reduction="none")
+-
+-            # Weighted loss: each sample's contribution is scaled by its weight.
+-            # We divide by weight sum (not batch size) so that if some weights are zero,
+-            # the remaining samples contribute proportionally more, preserving gradient scale.
+-            # Weights are pre-normalized to sum to batch_size for stable training dynamics.
+-            epsilon = 1e-6
+-            loss = (per_sample_loss * sample_weights).sum() / (sample_weights.sum() + epsilon)
+-
+-            # Log weighting statistics
+-            if output_dict is None:
+-                output_dict = {}
+-            for key, value in weight_stats.items():
+-                output_dict[f"sample_weight_{key}"] = value
+-        else:
+-            loss, output_dict = policy.forward(batch)
+-
+-        # TODO(rcadene): policy.unnormalize_outputs(out_dict)
+-
+-    # Use accelerator's backward method
+-    accelerator.backward(loss)
++    # Single-GPU adaptation: preserve the saved global batch and optimizer-step budget.
++    # Microbatching changes BatchNorm statistics relative to the historical per-rank batch;
++    # this difference is recorded in the reproduction protocol.
++    total = batch["action"].shape[0]
++    micro = int(os.environ.get("ROSE_MICROBATCH", str(total)))
++    if micro <= 0:
++        raise ValueError("ROSE_MICROBATCH must be positive")
++    if sample_weighter is not None and micro < total:
++        raise ValueError("Microbatching with sample weighting requires a separately audited normalization")
++
++    def slice_batch(value, lo, hi):
++        if isinstance(value, torch.Tensor) and value.ndim and value.shape[0] == total:
++            return value[lo:hi]
++        if isinstance(value, dict):
++            return {k: slice_batch(v, lo, hi) for k, v in value.items()}
++        if isinstance(value, list) and len(value) == total:
++            return value[lo:hi]
++        return value
++
++    loss_value = 0.0
++    output_dict = None
++    for lo in range(0, total, micro):
++        hi = min(lo + micro, total)
++        piece = slice_batch(batch, lo, hi)
++        with accelerator.autocast():
++            if sample_weighter is None:
++                loss, output_dict = policy.forward(piece)
++            else:
++                weights, _ = sample_weighter.compute_batch_weights(piece)
++                losses, output_dict = policy.forward(piece, reduction="none")
++                loss = (losses * weights).sum() / (weights.sum() + 1e-6)
++            scaled_loss = loss * ((hi - lo) / total)
++        accelerator.backward(scaled_loss)
++        loss_value += float(loss.detach()) * ((hi - lo) / total)
++    loss = torch.tensor(loss_value)
+ 
+     # Clip gradients if specified
+     if grad_clip_norm > 0:
+@@ -689,7 +692,8 @@
+         if cfg.env is not None and cfg.eval_freq > 0:
+             logging.info("Eval metrics will be appended to %s", eval_log_path)
+ 
+-    for _ in range(step, cfg.steps):
++    terminal_step = min(cfg.steps, int(os.environ.get("ROSE_STOP_AT_STEP", cfg.steps)))
++    for _ in range(step, terminal_step):
+         start_time = time.perf_counter()
+         batch = next(dl_iter)
+         for cam_key in dataset.meta.camera_keys:
+@@ -716,7 +720,7 @@
+             progbar.update(1)
+         train_tracker.step()
+         is_log_step = cfg.log_freq > 0 and step % cfg.log_freq == 0 and is_main_process
+-        is_saving_step = step % cfg.save_freq == 0 or step == cfg.steps
++        is_saving_step = step % cfg.save_freq == 0 or step == terminal_step
+         is_eval_step = cfg.eval_freq > 0 and step % cfg.eval_freq == 0
+ 
+         if is_log_step:
+--- a/src/lerobot/scripts/lerobot_train_stpm.py
++++ b/src/lerobot/scripts/lerobot_train_stpm.py
+@@ -245,6 +245,9 @@
+ 
+ def main() -> None:
+     args = parse_args()
++    import random, numpy as np
++    random.seed(42); np.random.seed(42); torch.manual_seed(42)
++    torch.cuda.manual_seed_all(42)
+     device = _resolve_device(args.device, args.require_cuda)
+     if device.type == "cuda":
+         torch.set_float32_matmul_precision("high")
+--- a/src/lerobot/common/train_utils.py
++++ b/src/lerobot/common/train_utils.py
+@@ -197,6 +197,27 @@
+     keep_names = {
+         checkpoint_dir.name for checkpoint_dir in keep_checkpoint_dirs if checkpoint_dir is not None
+     }
++    # Preserve models supporting the plain/paired SR and CE selections.
++    import json
++    metric_path = checkpoints_dir.parent / "logs/eval_metrics.jsonl"
++    if metric_path.exists():
++        rows = {int(row["step"]): row["metrics"]
++                for line in metric_path.read_text().splitlines()
++                if (row := json.loads(line))}
++        selected = set()
++        for paired in (False, True):
++            for metric, direction in (("pc_success", -1), ("ce_l2_all", 1)):
++                scores = {}
++                for step, row in rows.items():
++                    result = row.get("paired_repaint", {}) if paired else row
++                    value = result.get("overall", {}).get(metric)
++                    if value is not None:
++                        scores[step] = float(value)
++                selected.update(sorted(scores, key=lambda step: (direction*scores[step], step))[:3])
++        if checkpoints_dir.parent.name == "ip_refmix":
++            selected.add(125000)  # Historical MD RePaint checkpoint diagnostic.
++        keep_names.update(child.name for child in checkpoints_dir.iterdir()
++                          if child.name.isdigit() and int(child.name) in selected)
+     for child in checkpoints_dir.iterdir():
+         if child.name in {LAST_CHECKPOINT_LINK, "best"} or child.name in keep_names:
+             continue
+--- a/src/lerobot/policies/mam/processor_mam.py
++++ b/src/lerobot/policies/mam/processor_mam.py
+@@ -359,7 +359,7 @@
+             n_obs_steps=config.n_obs_steps,
+             mas_long_backward_length=config.mas_long_backward_length,
+             mas_long_forward_length=config.mas_long_forward_length,
+-            mas_short_window_horizon=config.mas_short_window_horizon,
++            mas_short_window_horizon=(max(config.mas_short_window_horizon, config.horizon - config.n_obs_steps + 1) if config.inpainting else config.mas_short_window_horizon),
+             mam_delta_start=config.mam_delta_indices[0],
+             action_delta_start=config.action_delta_indices[0],
+             use_relative_actions=config.use_relative_actions,
+--- a/src/lerobot/policies/mam/modeling_mam.py
++++ b/src/lerobot/policies/mam/modeling_mam.py
+@@ -259,6 +259,10 @@
+ 
+         if not self.config.use_sc:
+             short_window = batch.get(MAM_SHORT_WINDOW)
++            # RePaint may need a full prediction window even when the learned
++            # short-window conditioning width is zero. Preserve architecture.
++            if short_window is not None and self.config.inpainting:
++                short_window = short_window[:, :, :self.config.mas_short_window_horizon]
+             if short_window is None:
+                 short_dim = self.config.mas_short_window_horizon * self.mas_step_dim
+                 short_feature = state.new_zeros((batch_size, n_obs_steps, short_dim))

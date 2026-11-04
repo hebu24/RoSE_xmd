@@ -1,0 +1,6 @@
+{
+  "source": "/home/hebu/code/mam/lerobot_mam",
+  "git_commit": "ff2520b34e260791f8098234b4aa37e2096193ee",
+  "patch": "runtime.patch",
+  "isolated_snapshot": "artifacts/libero_runtime_20261104/lerobot"
+}

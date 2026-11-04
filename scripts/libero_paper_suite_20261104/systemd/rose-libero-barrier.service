@@ -1,0 +1,7 @@
+[Unit]
+Description=Check ManiSkill completion before LIBERO
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/hebu/code/mam/RoSE_xmd
+ExecStart=/usr/bin/python3 /home/hebu/code/mam/RoSE_xmd/scripts/libero_paper_suite_20261104/barrier.py
