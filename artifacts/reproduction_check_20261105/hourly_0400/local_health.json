@@ -1,0 +1,31 @@
+{
+  "outputs/maniskill_paper_suite_20261102/PickCube-v1/status.json": {
+    "state": "RUNNING",
+    "stage": "fig4_stpm100",
+    "task": "PickCube-v1",
+    "gpu": "0",
+    "pid": 3600319,
+    "supervisor_pid": 3264253,
+    "updated": "2026-11-04T17:25:45.730853+08:00",
+    "processes": {
+      "supervisor_pid": {
+        "pid": 3264253,
+        "exists": true,
+        "cmdline": "/tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python /home/hebu/code/mam/RoSE_xmd/scripts/maniskill_paper_suite_20261102/worker.py --task PickCube-v1 --gpu 0 --maniskill /home/hebu/code/mam/ManiSkill --mam-work /home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028 --archive-host la"
+      },
+      "pid": {
+        "pid": 3600319,
+        "exists": true,
+        "cmdline": "/tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python /home/hebu/code/mam/RoSE_xmd/scripts/dit_stc_20261102/STPM/train_STPM.py --config /home/hebu/code/mam/RoSE_xmd/outputs/maniskill_paper_suite_20261102/PickCube-v1/fig4_stpm_config.yaml "
+      }
+    },
+    "log_mtime": "2026-11-05T04:00:43.850412+08:00",
+    "log_tail": "\u2588\u2588   | 78/111 [02:04<00:52,  1.58s/it, loss=0.0000]\rEpoch 219:  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588   | 79/111 [02:04<00:50,  1.58s/it, loss=0.0000]\rEpoch 219:  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588   | 79/111 [02:06<00:50,  1.58s/it, loss=0.0000]\rEpoch 219:  72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 80/111 [02:06<00:49,  1.59s/it, loss=0.0000]\rEpoch 219:  72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 80/111 [02:07<00:49,  1.59s/it, loss=0.0000]\rEpoch 219:  73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 81/111 [02:07<00:47,  1.59s/it, loss=0.0000]\rEpoch 219:  73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 81/111 [02:09<00:47,  1.59s/it, loss=0.0000]\rEpoch 219:  74%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 82/111 [02:09<00:46,  1.59s/it, loss=0.0000]\rEpoch 219:  74%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 82/111 [02:10<00:46,  1.59s/it, loss=0.0000]\rEpoch 219:  75%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 83/111 [02:10<00:44,  1.59s/it, loss=0.0000]\rEpoch 219:  75%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 83/111 [02:12<00:44,  1.59s/it, loss=0.0000]\rEpoch 219:  76%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c  | 84/111 [02:12<00:42,  1.59s/it, loss=0.0000]\rEpoch 219:  76%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c  | 84/111 [02:13<00:42,  1.59s/it, loss=0.0000]\rEpoch 219:  77%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b  | 85/111 [02:13<00:40,  1.58s/it, loss=0.0000]",
+    "epoch": 219
+  },
+  "libero_flags": {
+    "DEPLOYMENT_READY.json": false,
+    "MANISKILL_COMPLETE.json": false
+  },
+  "checked_at": "2026-11-05T04:00:44.067993+08:00"
+}

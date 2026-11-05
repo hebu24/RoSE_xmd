@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-05T01:02:02.548195+08:00",
+  "status": "healthy_running",
+  "local_stpm_epoch": 158,
+  "local_stpm_budget_updates": 100000,
+  "new_completed_runs": [],
+  "local_free_gib": 24.154308319091797,
+  "remote_free_gib": 646.5463714599609,
+  "active_runs": [
+    {
+      "task": "LiftPegUpright-v1",
+      "run": "stc_500_md300k",
+      "last_eval_iteration": 15000,
+      "in_progress_top3": 0.6266666666666666
+    },
+    {
+      "task": "PokeCube-v1",
+      "run": "stc_500_md300k",
+      "last_eval_iteration": 150000,
+      "in_progress_top3": 0.8933333333333334
+    }
+  ],
+  "processes_verified": {
+    "pick_stpm": 3600319,
+    "pick_worker": 3264253,
+    "lift_stc": 33570,
+    "lift_supervisor": 2936447,
+    "poke_stc": 3980632,
+    "poke_supervisor": 2936448
+  },
+  "libero": "Both worker services active; WAITING; MANISKILL_COMPLETE absent; deployment already validated",
+  "actions": [
+    "Verified GPU processes, fresh logs and increasing update/epoch counters",
+    "Confirmed STPM stops at100000 optimizer updates despite large epoch cap",
+    "Preserved ongoing experiments and dependency datasets",
+    "Updated README/HANDOFF; no unnecessary rerun or deletion"
+  ],
+  "next_wake": "2026-11-05T02:00:00+08:00"
+}

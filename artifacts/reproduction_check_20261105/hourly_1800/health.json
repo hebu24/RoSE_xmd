@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-05T18:04:27.621180+08:00",
+  "status": "healthy_running_with_repaint_archive",
+  "pick_stpm_epoch": 510,
+  "pick_stpm_last_logged_step": 56500,
+  "lift_training_at_snapshot": 163339,
+  "lift_latest_completed_eval": 160000,
+  "lift_in_progress_top3": 0.7466666666666667,
+  "poke_stage": "fig4_dit100",
+  "poke_first_eval": 5000,
+  "new_completed_group": "Poke retained DiT plain/RePaint four pairs; retained Top3 SR80.67% vs62.20% exceeds, protocol differences retained",
+  "free_gib": {
+    "local": 24.047149658203125,
+    "takeshi": 592.7793884277344
+  },
+  "actions": [
+    "Verified processes/logs/GPU/storage/dependencies",
+    "Archived all8 paired evaluations, raw per-episode CE, hashes, CSV and four-point figures",
+    "Verified all pairs identical references/seeds; compared with main Table1 and20261028 guide",
+    "Validated reproducible shell syntax and remote dry-run (no rerun)",
+    "Verified automatic Poke transition to Figure4 DiT100; no queue gap",
+    "Updated docs and evidence; no new deletion"
+  ],
+  "libero": "READY true, barrier false, both services active/WAITING",
+  "next_wake": "2026-11-05T19:00:00+08:00"
+}

@@ -1,0 +1,106 @@
+{
+  "status": "completed_retained_checkpoint_audit_exceeds_reference",
+  "scope": "Top3 within four retained DiT checkpoints, not full-training RePaint Top3",
+  "rows": [
+    {
+      "step": 225000,
+      "mode": "plain",
+      "sr": 0.95,
+      "sr_at_end": 0.93,
+      "legacy_ce_all": 0.025951521069288476,
+      "l2_ce_all": 0.10932534817035268
+    },
+    {
+      "step": 225000,
+      "mode": "repaint",
+      "sr": 0.78,
+      "sr_at_end": 0.47,
+      "legacy_ce_all": 0.004947190338872588,
+      "l2_ce_all": 0.013725436374006233
+    },
+    {
+      "step": 255000,
+      "mode": "plain",
+      "sr": 0.95,
+      "sr_at_end": 0.94,
+      "legacy_ce_all": 0.02340793466021994,
+      "l2_ce_all": 0.09956816662806085
+    },
+    {
+      "step": 255000,
+      "mode": "repaint",
+      "sr": 0.8,
+      "sr_at_end": 0.46,
+      "legacy_ce_all": 0.010907230169824436,
+      "l2_ce_all": 0.026577503244743284
+    },
+    {
+      "step": 270000,
+      "mode": "plain",
+      "sr": 0.94,
+      "sr_at_end": 0.93,
+      "legacy_ce_all": 0.024445783539379366,
+      "l2_ce_all": 0.10175568431573179
+    },
+    {
+      "step": 270000,
+      "mode": "repaint",
+      "sr": 0.82,
+      "sr_at_end": 0.51,
+      "legacy_ce_all": 0.006897666965049686,
+      "l2_ce_all": 0.018811280348013062
+    },
+    {
+      "step": 300000,
+      "mode": "plain",
+      "sr": 0.95,
+      "sr_at_end": 0.95,
+      "legacy_ce_all": 0.023987806712459477,
+      "l2_ce_all": 0.10015238527034542
+    },
+    {
+      "step": 300000,
+      "mode": "repaint",
+      "sr": 0.8,
+      "sr_at_end": 0.45,
+      "legacy_ce_all": 0.006142706885650107,
+      "l2_ce_all": 0.017548175626699726
+    }
+  ],
+  "paired_checks": [
+    {
+      "step": 225000,
+      "matched": true,
+      "unique_reset_seeds": 20
+    },
+    {
+      "step": 255000,
+      "matched": true,
+      "unique_reset_seeds": 20
+    },
+    {
+      "step": 270000,
+      "matched": true,
+      "unique_reset_seeds": 20
+    },
+    {
+      "step": 300000,
+      "matched": true,
+      "unique_reset_seeds": 20
+    }
+  ],
+  "paper_poke_sr": 0.622,
+  "paper_ce_scope": "0.014 is three-task aggregate, not Poke-only target",
+  "source_reference": "tmp/docs/paper.txt Table1 and docs/codex/\u5b9e\u9a8c\u8bad\u7ec3\u6307\u4ee4\u6c47\u603b_20261028.md sections1,2.4",
+  "plain": {
+    "retained_top3_sr": 0.9499999999999998,
+    "lowest3_legacy_ce": 0.02394717497068626,
+    "lowest3_l2_ce": 0.10049207873804601
+  },
+  "repaint": {
+    "retained_top3_sr": 0.8066666666666666,
+    "lowest3_legacy_ce": 0.00599585472985746,
+    "lowest3_l2_ce": 0.016694964116239674,
+    "sr_delta_pp": 18.466666666666665
+  }
+}

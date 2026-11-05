@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-05T20:02:20.286619+08:00",
+  "status": "healthy_running",
+  "pick_stpm_epoch": 552,
+  "pick_stpm_initial_epoch": 551,
+  "pick_stpm_last_logged_step": 61100,
+  "current_evaluations": {
+    "lift_stc": 180000,
+    "poke_fig4_dit100": 35000
+  },
+  "active_metrics": [
+    {
+      "task": "LiftPegUpright-v1",
+      "run": "stc_500_md300k",
+      "latest_completed_eval": 175000,
+      "intermediate_top3": 0.7466666666666667
+    },
+    {
+      "task": "PokeCube-v1",
+      "run": "fig4_dit100",
+      "latest_completed_eval": 30000,
+      "intermediate_top3": 0.3875
+    }
+  ],
+  "new_completed_runs": [],
+  "free_gib": {
+    "local": 24.034000396728516,
+    "takeshi": 589.4117050170898
+  },
+  "actions": [
+    "Verified all live process identities, updated logs and queue dependencies",
+    "After two0% GPU samples, measured5 sequential samples0/100/100/0/68%; log advanced epoch551 to552",
+    "Compared with19:00: all3 tasks progressed, no new completion/failure",
+    "Preserved training settings and dependent assets; no new deletion",
+    "Updated docs and raw evidence"
+  ],
+  "libero": "READY true, barrier false, both services active/WAITING",
+  "next_wake": "2026-11-05T21:00:00+08:00"
+}

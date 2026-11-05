@@ -1,0 +1,12 @@
+{
+  "LiftPegUpright-v1": {
+    "training_progress_last": [
+      "79999"
+    ]
+  },
+  "PokeCube-v1": {
+    "training_progress_last": [
+      "229999"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-05T09:01:48.552080+08:00",
+  "status": "healthy_running",
+  "pick_stpm_epoch": 322,
+  "pick_stpm_budget_updates": 100000,
+  "lift_current_evaluation": 85000,
+  "poke_training_progress_at_snapshot": 242564,
+  "active_metrics": [
+    {
+      "task": "LiftPegUpright-v1",
+      "run": "stc_500_md300k",
+      "last_completed_eval_iteration": 80000,
+      "in_progress_top3": 0.7266666666666666
+    },
+    {
+      "task": "PokeCube-v1",
+      "run": "stc_500_md300k",
+      "last_completed_eval_iteration": 240000,
+      "in_progress_top3": 0.9
+    }
+  ],
+  "new_completed_runs": [],
+  "free_gib": {
+    "local": 24.023590087890625,
+    "takeshi": 608.3523826599121
+  },
+  "actions": [
+    "Verified live training/supervisor/worker command lines, GPU use and fresh logs",
+    "Compared with 08:00: all three tasks progressed; no new completed runs",
+    "Checked active remote STC checkpoint directories: each retains Top3, two best and latest; no accumulating snapshots",
+    "Preserved training and dependent assets; no new deletion",
+    "Updated README, queue READMEs and HANDOFF"
+  ],
+  "libero": "Remote READY true; completion barrier false; both services active/WAITING",
+  "timers": "hourly and dependency timers active",
+  "next_wake": "2026-11-05T10:00:00+08:00"
+}

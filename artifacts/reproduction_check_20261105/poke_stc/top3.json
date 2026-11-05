@@ -1,0 +1,14 @@
+[
+  {
+    "iteration": 120000,
+    "success_once": 0.9
+  },
+  {
+    "iteration": 155000,
+    "success_once": 0.9
+  },
+  {
+    "iteration": 175000,
+    "success_once": 0.9
+  }
+]

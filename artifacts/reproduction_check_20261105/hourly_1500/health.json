@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-05T15:03:21.319970+08:00",
+  "status": "healthy_running_with_new_sr_pass",
+  "pick_stpm_epoch": 447,
+  "pick_stpm_last_logged_step": 49600,
+  "lift_stc_snapshot_iteration": 135090,
+  "lift_stc_latest_completed_eval": 135000,
+  "lift_in_progress_top3": 0.7366666666666667,
+  "poke_stc": "300k completed, 60 evals, Top3 0.90 vs paper0.9167; SR near pass only",
+  "poke_next_stage": "dit_repaint_top_225000_repaint",
+  "new_completed_runs": [
+    "PokeCube-v1/stc_500_md300k"
+  ],
+  "free_gib": {
+    "local": 23.987468719482422,
+    "takeshi": 593.3301887512207
+  },
+  "actions": [
+    "Verified all active training and queued process identities/logs",
+    "Archived Poke STC full metrics, protocol, source, 60-point SR/legacyCE curves and reproducible command",
+    "CPU-validated and SHA256-hashed six checkpoints; latest iteration300000 with optimizer/scheduler/EMA",
+    "Verified automatic Poke downstream RePaint transition, no duplicate launch",
+    "No cleanup: retained checkpoints and shared datasets still required",
+    "Updated README, HANDOFF and queue records"
+  ],
+  "libero": "Remote READY true; completion barrier false; two services active/WAITING",
+  "next_wake": "2026-11-05T16:00:00+08:00"
+}

@@ -1,0 +1,986 @@
+{
+  "env_info": {
+    "env_id": "PokeCube-v1",
+    "env_kwargs": {
+      "obs_mode": "rgb",
+      "control_mode": "pd_ee_pose",
+      "render_mode": "rgb_array",
+      "sensor_configs": {
+        "shader_pack": "default"
+      },
+      "human_render_camera_configs": {
+        "shader_pack": "default"
+      },
+      "viewer_camera_configs": {
+        "shader_pack": "default"
+      },
+      "sim_backend": "physx_cpu",
+      "reward_mode": null,
+      "num_envs": 1
+    },
+    "max_episode_steps": 50
+  },
+  "commit_info": null,
+  "episodes": [
+    {
+      "episode_id": 0,
+      "episode_seed": 290005,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 120,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290005
+      },
+      "success": true,
+      "source_episode_id": 5
+    },
+    {
+      "episode_id": 1,
+      "episode_seed": 290012,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 108,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290012
+      },
+      "success": true,
+      "source_episode_id": 12
+    },
+    {
+      "episode_id": 2,
+      "episode_seed": 290018,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290018
+      },
+      "success": true,
+      "source_episode_id": 18
+    },
+    {
+      "episode_id": 3,
+      "episode_seed": 290038,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 107,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290038
+      },
+      "success": true,
+      "source_episode_id": 36
+    },
+    {
+      "episode_id": 4,
+      "episode_seed": 290045,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 110,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290045
+      },
+      "success": true,
+      "source_episode_id": 41
+    },
+    {
+      "episode_id": 5,
+      "episode_seed": 290049,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 110,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290049
+      },
+      "success": true,
+      "source_episode_id": 45
+    },
+    {
+      "episode_id": 6,
+      "episode_seed": 290050,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 290,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290050
+      },
+      "success": true,
+      "source_episode_id": 46
+    },
+    {
+      "episode_id": 7,
+      "episode_seed": 290060,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 110,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290060
+      },
+      "success": true,
+      "source_episode_id": 56
+    },
+    {
+      "episode_id": 8,
+      "episode_seed": 290068,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 162,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290068
+      },
+      "success": true,
+      "source_episode_id": 63
+    },
+    {
+      "episode_id": 9,
+      "episode_seed": 290083,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290083
+      },
+      "success": true,
+      "source_episode_id": 77
+    },
+    {
+      "episode_id": 10,
+      "episode_seed": 290093,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 115,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290093
+      },
+      "success": true,
+      "source_episode_id": 85
+    },
+    {
+      "episode_id": 11,
+      "episode_seed": 290097,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 130,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290097
+      },
+      "success": true,
+      "source_episode_id": 89
+    },
+    {
+      "episode_id": 12,
+      "episode_seed": 290106,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 112,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290106
+      },
+      "success": true,
+      "source_episode_id": 98
+    },
+    {
+      "episode_id": 13,
+      "episode_seed": 290109,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 108,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290109
+      },
+      "success": true,
+      "source_episode_id": 101
+    },
+    {
+      "episode_id": 14,
+      "episode_seed": 290117,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 128,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290117
+      },
+      "success": true,
+      "source_episode_id": 109
+    },
+    {
+      "episode_id": 15,
+      "episode_seed": 290133,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 116,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290133
+      },
+      "success": true,
+      "source_episode_id": 123
+    },
+    {
+      "episode_id": 16,
+      "episode_seed": 290137,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 119,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290137
+      },
+      "success": true,
+      "source_episode_id": 127
+    },
+    {
+      "episode_id": 17,
+      "episode_seed": 290151,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 845,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290151
+      },
+      "success": true,
+      "source_episode_id": 140
+    },
+    {
+      "episode_id": 18,
+      "episode_seed": 290153,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 114,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290153
+      },
+      "success": true,
+      "source_episode_id": 142
+    },
+    {
+      "episode_id": 19,
+      "episode_seed": 290156,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 114,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290156
+      },
+      "success": true,
+      "source_episode_id": 145
+    },
+    {
+      "episode_id": 20,
+      "episode_seed": 290165,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 116,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290165
+      },
+      "success": true,
+      "source_episode_id": 153
+    },
+    {
+      "episode_id": 21,
+      "episode_seed": 290172,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 114,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290172
+      },
+      "success": true,
+      "source_episode_id": 160
+    },
+    {
+      "episode_id": 22,
+      "episode_seed": 290174,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 111,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290174
+      },
+      "success": true,
+      "source_episode_id": 162
+    },
+    {
+      "episode_id": 23,
+      "episode_seed": 290176,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 117,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290176
+      },
+      "success": true,
+      "source_episode_id": 164
+    },
+    {
+      "episode_id": 24,
+      "episode_seed": 290177,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 123,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290177
+      },
+      "success": true,
+      "source_episode_id": 165
+    },
+    {
+      "episode_id": 25,
+      "episode_seed": 290212,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 108,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290212
+      },
+      "success": true,
+      "source_episode_id": 198
+    },
+    {
+      "episode_id": 26,
+      "episode_seed": 290219,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 125,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290219
+      },
+      "success": true,
+      "source_episode_id": 205
+    },
+    {
+      "episode_id": 27,
+      "episode_seed": 290221,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 106,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290221
+      },
+      "success": true,
+      "source_episode_id": 207
+    },
+    {
+      "episode_id": 28,
+      "episode_seed": 290242,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 122,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290242
+      },
+      "success": true,
+      "source_episode_id": 227
+    },
+    {
+      "episode_id": 29,
+      "episode_seed": 290244,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290244
+      },
+      "success": true,
+      "source_episode_id": 229
+    },
+    {
+      "episode_id": 30,
+      "episode_seed": 290247,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 110,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290247
+      },
+      "success": true,
+      "source_episode_id": 232
+    },
+    {
+      "episode_id": 31,
+      "episode_seed": 290264,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 117,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290264
+      },
+      "success": true,
+      "source_episode_id": 246
+    },
+    {
+      "episode_id": 32,
+      "episode_seed": 290269,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 115,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290269
+      },
+      "success": true,
+      "source_episode_id": 251
+    },
+    {
+      "episode_id": 33,
+      "episode_seed": 290280,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 1068,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290280
+      },
+      "success": true,
+      "source_episode_id": 262
+    },
+    {
+      "episode_id": 34,
+      "episode_seed": 290294,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 116,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290294
+      },
+      "success": true,
+      "source_episode_id": 274
+    },
+    {
+      "episode_id": 35,
+      "episode_seed": 290299,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 112,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290299
+      },
+      "success": true,
+      "source_episode_id": 278
+    },
+    {
+      "episode_id": 36,
+      "episode_seed": 290315,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 107,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290315
+      },
+      "success": true,
+      "source_episode_id": 292
+    },
+    {
+      "episode_id": 37,
+      "episode_seed": 290319,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 539,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290319
+      },
+      "success": true,
+      "source_episode_id": 296
+    },
+    {
+      "episode_id": 38,
+      "episode_seed": 290328,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 112,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290328
+      },
+      "success": true,
+      "source_episode_id": 304
+    },
+    {
+      "episode_id": 39,
+      "episode_seed": 290338,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 114,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290338
+      },
+      "success": true,
+      "source_episode_id": 312
+    },
+    {
+      "episode_id": 40,
+      "episode_seed": 290348,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 112,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290348
+      },
+      "success": true,
+      "source_episode_id": 321
+    },
+    {
+      "episode_id": 41,
+      "episode_seed": 290360,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 117,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290360
+      },
+      "success": true,
+      "source_episode_id": 332
+    },
+    {
+      "episode_id": 42,
+      "episode_seed": 290362,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 1155,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290362
+      },
+      "success": true,
+      "source_episode_id": 334
+    },
+    {
+      "episode_id": 43,
+      "episode_seed": 290373,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290373
+      },
+      "success": true,
+      "source_episode_id": 343
+    },
+    {
+      "episode_id": 44,
+      "episode_seed": 290389,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 614,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290389
+      },
+      "success": true,
+      "source_episode_id": 358
+    },
+    {
+      "episode_id": 45,
+      "episode_seed": 290394,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 113,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290394
+      },
+      "success": true,
+      "source_episode_id": 363
+    },
+    {
+      "episode_id": 46,
+      "episode_seed": 290401,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 122,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290401
+      },
+      "success": true,
+      "source_episode_id": 370
+    },
+    {
+      "episode_id": 47,
+      "episode_seed": 290418,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 127,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290418
+      },
+      "success": true,
+      "source_episode_id": 386
+    },
+    {
+      "episode_id": 48,
+      "episode_seed": 290421,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290421
+      },
+      "success": true,
+      "source_episode_id": 389
+    },
+    {
+      "episode_id": 49,
+      "episode_seed": 290428,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290428
+      },
+      "success": true,
+      "source_episode_id": 395
+    },
+    {
+      "episode_id": 50,
+      "episode_seed": 290438,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 116,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290438
+      },
+      "success": true,
+      "source_episode_id": 404
+    },
+    {
+      "episode_id": 51,
+      "episode_seed": 290459,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 108,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290459
+      },
+      "success": true,
+      "source_episode_id": 422
+    },
+    {
+      "episode_id": 52,
+      "episode_seed": 290470,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 107,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290470
+      },
+      "success": true,
+      "source_episode_id": 432
+    },
+    {
+      "episode_id": 53,
+      "episode_seed": 290478,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 116,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290478
+      },
+      "success": true,
+      "source_episode_id": 438
+    },
+    {
+      "episode_id": 54,
+      "episode_seed": 290489,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 107,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290489
+      },
+      "success": true,
+      "source_episode_id": 448
+    },
+    {
+      "episode_id": 55,
+      "episode_seed": 290494,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 119,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290494
+      },
+      "success": true,
+      "source_episode_id": 453
+    },
+    {
+      "episode_id": 56,
+      "episode_seed": 290500,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 127,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290500
+      },
+      "success": true,
+      "source_episode_id": 459
+    },
+    {
+      "episode_id": 57,
+      "episode_seed": 290501,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 106,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290501
+      },
+      "success": true,
+      "source_episode_id": 460
+    },
+    {
+      "episode_id": 58,
+      "episode_seed": 290504,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 111,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290504
+      },
+      "success": true,
+      "source_episode_id": 463
+    },
+    {
+      "episode_id": 59,
+      "episode_seed": 290514,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 111,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290514
+      },
+      "success": true,
+      "source_episode_id": 473
+    },
+    {
+      "episode_id": 60,
+      "episode_seed": 290520,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 121,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290520
+      },
+      "success": true,
+      "source_episode_id": 477
+    },
+    {
+      "episode_id": 61,
+      "episode_seed": 290551,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 113,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290551
+      },
+      "success": true,
+      "source_episode_id": 505
+    },
+    {
+      "episode_id": 62,
+      "episode_seed": 290552,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 1276,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290552
+      },
+      "success": true,
+      "source_episode_id": 506
+    },
+    {
+      "episode_id": 63,
+      "episode_seed": 290555,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 115,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290555
+      },
+      "success": true,
+      "source_episode_id": 509
+    },
+    {
+      "episode_id": 64,
+      "episode_seed": 290559,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 107,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290559
+      },
+      "success": true,
+      "source_episode_id": 513
+    },
+    {
+      "episode_id": 65,
+      "episode_seed": 290566,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 118,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290566
+      },
+      "success": true,
+      "source_episode_id": 519
+    },
+    {
+      "episode_id": 66,
+      "episode_seed": 290571,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290571
+      },
+      "success": true,
+      "source_episode_id": 524
+    },
+    {
+      "episode_id": 67,
+      "episode_seed": 290572,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 106,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290572
+      },
+      "success": true,
+      "source_episode_id": 525
+    },
+    {
+      "episode_id": 68,
+      "episode_seed": 290574,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 111,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290574
+      },
+      "success": true,
+      "source_episode_id": 526
+    },
+    {
+      "episode_id": 69,
+      "episode_seed": 290576,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290576
+      },
+      "success": true,
+      "source_episode_id": 528
+    },
+    {
+      "episode_id": 70,
+      "episode_seed": 290577,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 121,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290577
+      },
+      "success": true,
+      "source_episode_id": 529
+    },
+    {
+      "episode_id": 71,
+      "episode_seed": 290579,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290579
+      },
+      "success": true,
+      "source_episode_id": 531
+    },
+    {
+      "episode_id": 72,
+      "episode_seed": 290590,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 272,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290590
+      },
+      "success": true,
+      "source_episode_id": 541
+    },
+    {
+      "episode_id": 73,
+      "episode_seed": 290615,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 114,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290615
+      },
+      "success": true,
+      "source_episode_id": 562
+    },
+    {
+      "episode_id": 74,
+      "episode_seed": 290618,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 114,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290618
+      },
+      "success": true,
+      "source_episode_id": 565
+    },
+    {
+      "episode_id": 75,
+      "episode_seed": 290630,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 119,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290630
+      },
+      "success": true,
+      "source_episode_id": 576
+    },
+    {
+      "episode_id": 76,
+      "episode_seed": 290634,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 107,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290634
+      },
+      "success": true,
+      "source_episode_id": 580
+    },
+    {
+      "episode_id": 77,
+      "episode_seed": 290637,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 818,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290637
+      },
+      "success": true,
+      "source_episode_id": 583
+    },
+    {
+      "episode_id": 78,
+      "episode_seed": 290638,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 109,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290638
+      },
+      "success": true,
+      "source_episode_id": 584
+    },
+    {
+      "episode_id": 79,
+      "episode_seed": 290649,
+      "control_mode": "pd_ee_pose",
+      "elapsed_steps": 111,
+      "reset_kwargs": {
+        "options": null,
+        "seed": 290649
+      },
+      "success": true,
+      "source_episode_id": 594
+    }
+  ]
+}

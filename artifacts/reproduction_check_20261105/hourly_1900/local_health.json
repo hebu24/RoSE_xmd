@@ -1,0 +1,31 @@
+{
+  "outputs/maniskill_paper_suite_20261102/PickCube-v1/status.json": {
+    "state": "RUNNING",
+    "stage": "fig4_stpm100",
+    "task": "PickCube-v1",
+    "gpu": "0",
+    "pid": 3600319,
+    "supervisor_pid": 3264253,
+    "updated": "2026-11-04T17:25:45.730853+08:00",
+    "processes": {
+      "supervisor_pid": {
+        "pid": 3264253,
+        "exists": true,
+        "cmdline": "/tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python /home/hebu/code/mam/RoSE_xmd/scripts/maniskill_paper_suite_20261102/worker.py --task PickCube-v1 --gpu 0 --maniskill /home/hebu/code/mam/ManiSkill --mam-work /home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028 --archive-host la"
+      },
+      "pid": {
+        "pid": 3600319,
+        "exists": true,
+        "cmdline": "/tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python /home/hebu/code/mam/RoSE_xmd/scripts/dit_stc_20261102/STPM/train_STPM.py --config /home/hebu/code/mam/RoSE_xmd/outputs/maniskill_paper_suite_20261102/PickCube-v1/fig4_stpm_config.yaml "
+      }
+    },
+    "log_mtime": "2026-11-05T19:00:43.805562+08:00",
+    "log_tail": "it, loss=0.0000]\rEpoch 530:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 107/111 [02:44<00:06,  1.56s/it, loss=0.0000]\rEpoch 530:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 107/111 [02:46<00:06,  1.56s/it, loss=0.0000]\rEpoch 530:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 108/111 [02:46<00:04,  1.55s/it, loss=0.0000]\rEpoch 530:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 108/111 [02:47<00:04,  1.55s/it, loss=0.0000]\rEpoch 530:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 109/111 [02:47<00:03,  1.55s/it, loss=0.0000]\rEpoch 530:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 109/111 [02:49<00:03,  1.55s/it, loss=0.0000]\rEpoch 530:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 110/111 [02:49<00:01,  1.55s/it, loss=0.0000]\rEpoch 530:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 110/111 [02:50<00:01,  1.55s/it, loss=0.0000]\rEpoch 530: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 111/111 [02:50<00:00,  1.32s/it, loss=0.0000]\rEpoch 530: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 111/111 [02:50<00:00,  1.53s/it, loss=0.0000]\nrunning validation...\n[Eval] Epoch 530 Val L1: 0.005154\n\rEpoch 531:   0%|          | 0/111 [00:00<?, ?it/s]\rEpoch 531:   0%|          | 0/111 [00:01<?, ?it/s, loss=0.0000]\rEpoch 531:   1%|          | 1/111 [00:01<03:33,  1.94s/it, loss=0.0000]",
+    "epoch": 531
+  },
+  "libero_flags": {
+    "DEPLOYMENT_READY.json": false,
+    "MANISKILL_COMPLETE.json": false
+  },
+  "checked_at": "2026-11-05T19:00:44.435410+08:00"
+}

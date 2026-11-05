@@ -1,12 +1,16 @@
 # RoSE
 
-## 自动巡检及 LIBERO 队列：2026-11-04
+## 最新巡检：2026-11-06 01:00 +08
 
-已设置本窗口每小时整点Codex巡检，首次真实投递测试成功；下一次11:00（上海时区）。本机需开机、用户服务和Codex登录可用；直到正文仿真实验验收与归档完成才停止。详情见 [定时维护](docs/codex/SIMULATION_AUTOMATION.md)。
+[Poke图4DiT100](artifacts/reproduction_check_20261106/poke_fig4_dit100/README.md)完成100k，完整Top-3 **68.33%**，曲线/权重审计/复现命令已归档；论文图4仅给汇总柱值，待三任务齐全再核实比较，不混用表1的500-demo目标。GPU1已自动接专属STPM100（最近400步）；4070 Pick STPM约72.7k/100k，GPU0 Lift STC约220.6k/300k（中途Top3=74.67%），正常继续。LIBERO按依赖等待，下次02:00。[本轮证据](artifacts/reproduction_check_20261106/hourly_0100/README.md)。
 
-LIBERO的500训练/100官方评估数据、独立环境、DP/DiT/STC/两阶段IP/RePaint配置及两条GPU队列已部署；正式训练等待ManiSkill队列完成和部署测试通过，当前不算已开训。参数、差异、运行命令见 [LIBERO队列README](scripts/libero_paper_suite_20261104/README.md)。本次新增清理约32.69 GiB，保留必要权重及后续依赖，见 [清理审计](artifacts/storage_cleanup_20261104/README.md)。
+## 已完成结果及部署：2026-11-05 00:00 +08
 
-10:15 +08实测：Pick DP500完成，Top-3 **81%**（论文69.33%，超过目标并保留协议差异），4070已接DiT RePaint配对评估；Lift IP完成，Top-3 **100%**（论文100%，SR近似通过），GPU0已接Lift DiT；GPU1 Poke DiT评估到285k/300k，当前Top-3 **94%**，尚不能按最终结果验收。原始快照在 `artifacts/libero_deployment_20261104/{local,remote}_status_now.json`。
+Poke DiT500已完成，Top-3 **94%**（论文93%）；Lift IP **100%**（论文100%），SR近似通过。Lift DiT **99%**（94.67%）、Pick DP500 **81%**（69.33%）记录为超过目标，并保留协议差异。4070正跑Pick图4专属STPM，takeshi两张4090正跑Lift/Poke STC。完整结果、原始证据和复现命令见 [本轮核查](artifacts/reproduction_check_20261105/README.md)。
+
+[LIBERO全部正文队列](scripts/libero_paper_suite_20261104/README.md)已部署并通过训练、实际仿真、RePaint和两阶段续训验证，两条worker等待ManiSkill正文队列完成后接续，尚未开始正式LIBERO训练。固定50/100评估、单卡和历史参数差异均分别记录。
+
+本窗口每小时整点巡检程序运行中（上海时区）；本机需开机、用户服务与Codex登录可用，投递和实际巡检分别记录。见 [定时维护](docs/codex/SIMULATION_AUTOMATION.md)。清理已审计：[11月4日约32.69GiB](artifacts/storage_cleanup_20261104/README.md)、[11月5日新增约6.48GiB](artifacts/storage_cleanup_20261105/README.md)。
 
 ## ManiSkill 复现核查：2026-11-04
 
@@ -16,6 +20,7 @@ LIBERO的500训练/100官方评估数据、独立环境、DP/DiT/STC/两阶段IP
 |---|---:|---:|---:|---|
 | Pick DiT500 | 89.00% | 87.33% | +1.67 | 近似通过 |
 | Pick STC500 | 64.67% | 65.67% | −1.00 | 近似通过；评估步数记录差异见下文链接 |
+| Poke STC500 | 90.00% | 91.67% | −1.67 | SR近似通过；legacy CE单列，见最新归档 |
 | Poke IP500 / MAM | 92.00% | 87.67% | +4.33 | 超过目标，保留新数据与单卡协议差异 |
 | Lift DP500 | 92.67% | 86.33% | +6.34 | 超过目标，保留新数据与协议差异 |
 | Poke DP500 | 72.33% | 69.67% | +2.66 | 近似通过 |

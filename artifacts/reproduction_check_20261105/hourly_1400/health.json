@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-05T14:01:38.351910+08:00",
+  "status": "healthy_running",
+  "pick_stpm_epoch": 426,
+  "pick_stpm_budget_updates": 100000,
+  "current_evaluations": {
+    "LiftPegUpright-v1": 130000,
+    "PokeCube-v1": 295000
+  },
+  "active_metrics": [
+    {
+      "task": "LiftPegUpright-v1",
+      "run": "stc_500_md300k",
+      "last_completed_eval_iteration": 125000,
+      "in_progress_top3": 0.7333333333333334
+    },
+    {
+      "task": "PokeCube-v1",
+      "run": "stc_500_md300k",
+      "last_completed_eval_iteration": 290000,
+      "in_progress_top3": 0.9
+    }
+  ],
+  "new_completed_runs": [],
+  "free_gib": {
+    "local": 23.989582061767578,
+    "takeshi": 593.4114723205566
+  },
+  "actions": [
+    "Verified training/supervisor/waiting-worker identities, fresh logs and dependency states",
+    "Compared with 13:00: all three tasks progressed; no new completed runs",
+    "Rechecked local GPU after 16% sample: 99%; latest log step47200",
+    "Verified Poke downstream worker alive; wait for full 300k completion before acceptance",
+    "Kept training unchanged, no new deletion; updated docs and raw evidence"
+  ],
+  "libero": "Remote READY true; completion barrier false; both services active/WAITING",
+  "timers": "hourly and dependency timers active",
+  "next_wake": "2026-11-05T15:00:00+08:00",
+  "pick_stpm_epoch_at_initial_snapshot": 426,
+  "pick_stpm_last_logged_step": 47200
+}

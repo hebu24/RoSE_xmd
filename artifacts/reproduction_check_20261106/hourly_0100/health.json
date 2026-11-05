@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-11-06T01:04:59.967178+08:00",
+  "status": "healthy_running",
+  "pick_stpm_last_logged_step": 72700,
+  "pick_stpm_epoch": 656,
+  "lift_stc_training_counter": 220565,
+  "lift_stc_latest_completed_eval": 220000,
+  "lift_stc_intermediate_top3": 0.7466666666666667,
+  "poke_stpm_last_logged_step": 400,
+  "new_completed_runs": [
+    {
+      "task": "PokeCube-v1",
+      "run": "fig4_dit100",
+      "updates": 100000,
+      "top3_sr": 0.6833333333333332,
+      "archive": "artifacts/reproduction_check_20261106/poke_fig4_dit100/README.md",
+      "acceptance": "training complete; Figure4 aggregate comparison pending"
+    }
+  ],
+  "free_gib": {
+    "local": 24.06344985961914,
+    "takeshi": 589.0026893615723
+  },
+  "actions": [
+    "Verified processes, GPUs, fresh logs, timers and queue dependencies",
+    "Archived completed Poke DiT100 20-point curves, full metrics, config/source, split audit, six checkpoint hashes/load checks and verified dry-run command",
+    "Confirmed automatic transition to Poke STPM100; preserved healthy training",
+    "Read paper Figure4: 57.2% DiT bar is not a per-task Poke target; defer aggregate acceptance",
+    "No deletion: retained assets required for subsequent masks/reproduction",
+    "Updated README/HANDOFF/queue records and synchronized evidence"
+  ],
+  "libero": "READY true, MANISKILL_COMPLETE false; both services active/WAITING",
+  "next_wake": "2026-11-06T02:00:00+08:00"
+}

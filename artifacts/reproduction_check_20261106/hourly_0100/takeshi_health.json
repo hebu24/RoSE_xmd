@@ -1,0 +1,102 @@
+{
+  "outputs/maniskill_paper_suite_20261102/LiftPegUpright-v1/status.json": {
+    "state": "WAITING_UPSTREAM",
+    "stage": "dit_stc",
+    "task": "LiftPegUpright-v1",
+    "gpu": "0",
+    "pid": null,
+    "supervisor_pid": 3057388,
+    "updated": "2026-11-05T12:00:32.561257-05:00",
+    "processes": {
+      "supervisor_pid": {
+        "pid": 3057388,
+        "exists": true,
+        "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/maniskill_paper_suite_20261102/worker.py --task LiftPegUpright-v1 --gpu 0 --maniskill /home/hebu/code/ManiSkill --mam-work /home/hebu/code/RoSE_xmd/outputs/mam_lift_poke_20261101/LiftPegUpright-v1 "
+      }
+    }
+  },
+  "outputs/maniskill_paper_suite_20261102/PokeCube-v1/status.json": {
+    "state": "RUNNING",
+    "stage": "fig4_stpm100",
+    "task": "PokeCube-v1",
+    "gpu": "1",
+    "pid": 652827,
+    "supervisor_pid": 3057389,
+    "updated": "2026-11-05T11:52:57.588410-05:00",
+    "processes": {
+      "supervisor_pid": {
+        "pid": 3057389,
+        "exists": true,
+        "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/maniskill_paper_suite_20261102/worker.py --task PokeCube-v1 --gpu 1 --maniskill /home/hebu/code/ManiSkill --mam-work /home/hebu/code/RoSE_xmd/outputs/mam_lift_poke_20261101/PokeCube-v1 "
+      },
+      "pid": {
+        "pid": 652827,
+        "exists": true,
+        "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/dit_stc_20261102/STPM/train_STPM.py --config /home/hebu/code/RoSE_xmd/outputs/maniskill_paper_suite_20261102/PokeCube-v1/fig4_stpm_config.yaml "
+      }
+    },
+    "log_mtime": "2026-11-05T12:00:55.527356-05:00",
+    "log_tail": "12<03:21,  1.18s/it, loss=0.0418]\rEpoch 2:  40%|\u2588\u2588\u2588\u2589      | 112/282 [02:12<03:19,  1.18s/it, loss=0.0418]\rEpoch 2:  40%|\u2588\u2588\u2588\u2589      | 112/282 [02:13<03:19,  1.18s/it, loss=0.0256]\rEpoch 2:  40%|\u2588\u2588\u2588\u2588      | 113/282 [02:13<03:18,  1.18s/it, loss=0.0256]\rEpoch 2:  40%|\u2588\u2588\u2588\u2588      | 113/282 [02:14<03:18,  1.18s/it, loss=0.0356]\rEpoch 2:  40%|\u2588\u2588\u2588\u2588      | 114/282 [02:14<03:17,  1.18s/it, loss=0.0356]\rEpoch 2:  40%|\u2588\u2588\u2588\u2588      | 114/282 [02:16<03:17,  1.18s/it, loss=0.0277]\rEpoch 2:  41%|\u2588\u2588\u2588\u2588      | 115/282 [02:16<03:16,  1.18s/it, loss=0.0277]\rEpoch 2:  41%|\u2588\u2588\u2588\u2588      | 115/282 [02:17<03:16,  1.18s/it, loss=0.0258]\rEpoch 2:  41%|\u2588\u2588\u2588\u2588      | 116/282 [02:17<03:15,  1.18s/it, loss=0.0258]\rEpoch 2:  41%|\u2588\u2588\u2588\u2588      | 116/282 [02:18<03:15,  1.18s/it, loss=0.0331]\rEpoch 2:  41%|\u2588\u2588\u2588\u2588\u258f     | 117/282 [02:18<03:14,  1.18s/it, loss=0.0331]\rEpoch 2:  41%|\u2588\u2588\u2588\u2588\u258f     | 117/282 [02:19<03:14,  1.18s/it, loss=0.0295]TRAIN step=400 loss=0.02954051\n\rEpoch 2:  42%|\u2588\u2588\u2588\u2588\u258f     | 118/282 [02:19<03:13,  1.18s/it, loss=0.0295]",
+    "epoch": 2
+  },
+  "outputs/dit_stc_20261102/LiftPegUpright-v1/status.json": {
+    "state": "RUNNING",
+    "stage": "stc_500_md300k",
+    "task": "LiftPegUpright-v1",
+    "gpu": "0",
+    "pid": 33570,
+    "supervisor_pid": 2936447,
+    "updated": "2026-11-04T09:56:38.625933-05:00",
+    "processes": {
+      "supervisor_pid": {
+        "pid": 2936447,
+        "exists": true,
+        "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/dit_stc_20261102/pipeline.py --task LiftPegUpright-v1 --gpu 0 --maniskill /home/hebu/code/ManiSkill --mam-work /home/hebu/code/RoSE_xmd/outputs/mam_lift_poke_20261101/LiftPegUpright-v1 --wait-mam "
+      },
+      "pid": {
+        "pid": 33570,
+        "exists": true,
+        "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/dit_stc_20261102/source/train_stc.py --env-id LiftPegUpright-v1 --exp-name stc_500_md300k --seed 1 --cuda --no-track --no-capture-video --demo-path /home/hebu/code/RoSE_xmd/outputs/mam_lift_poke_20261101/L"
+      }
+    },
+    "log_mtime": "2026-11-05T12:00:54.238310-05:00",
+    "log_tail": "\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 79/100 [23:44<06:17, 17.96s/it]\u001b[A\n\r 80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 80/100 [24:02<05:58, 17.94s/it]\u001b[A\n\r 81%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 81/100 [24:20<05:40, 17.94s/it]\u001b[A\n\r 82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 82/100 [24:38<05:22, 17.92s/it]\u001b[A\n\r 83%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e | 83/100 [24:56<05:04, 17.91s/it]\u001b[A\n\r 84%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 84/100 [25:14<04:47, 17.94s/it]\u001b[A\n\r 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 85/100 [25:32<04:29, 17.98s/it]\u001b[A\n\r 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 86/100 [25:50<04:11, 17.99s/it]\u001b[A\n\r 87%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 87/100 [26:08<03:54, 18.02s/it]\u001b[A\n\r 88%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 88/100 [26:26<03:36, 18.07s/it]\u001b[A\n\r 89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 89/100 [26:44<03:18, 18.09s/it]\u001b[A\n\r 90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 90/100 [27:02<03:00, 18.08s/it]\u001b[A\n\r 91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 91/100 [27:21<02:43, 18.14s/it]\u001b[A\n\r 92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 92/100 [27:39<02:26, 18.27s/it]\u001b[A\n\r 93%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 93/100 [27:57<02:07, 18.20s/it]\u001b[A\n\r 94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 94/100 [28:15<01:48, 18.15s/it]\u001b[A\n\r 95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 95/100 [28:34<01:31, 18.26s/it]\u001b[A\n\r 96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 96/100 [28:52<01:13, 18.30s/it]\u001b[A\n\r 97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 97/100 [29:10<00:54, 18.24s/it]\u001b[A"
+  },
+  "outputs/libero_paper_suite_20261104/lane0.status.json": {
+    "state": "WAITING",
+    "stage": "maniskill_and_validated_deployment",
+    "task": null,
+    "gpu": "0",
+    "pid": null,
+    "supervisor_pid": 53806,
+    "updated": "2026-11-05T12:00:32.432797-05:00",
+    "processes": {
+      "supervisor_pid": {
+        "pid": 53806,
+        "exists": true,
+        "cmdline": "/home/hebu/code/RoSE_xmd/.venv-libero/bin/python -u /home/hebu/code/RoSE_xmd/scripts/libero_paper_suite_20261104/worker.py --gpu 0 "
+      }
+    }
+  },
+  "outputs/libero_paper_suite_20261104/lane1.status.json": {
+    "state": "WAITING",
+    "stage": "maniskill_and_validated_deployment",
+    "task": null,
+    "gpu": "1",
+    "pid": null,
+    "supervisor_pid": 53808,
+    "updated": "2026-11-05T12:00:32.437966-05:00",
+    "processes": {
+      "supervisor_pid": {
+        "pid": 53808,
+        "exists": true,
+        "cmdline": "/home/hebu/code/RoSE_xmd/.venv-libero/bin/python -u /home/hebu/code/RoSE_xmd/scripts/libero_paper_suite_20261104/worker.py --gpu 1 "
+      }
+    }
+  },
+  "libero_flags": {
+    "DEPLOYMENT_READY.json": true,
+    "MANISKILL_COMPLETE.json": false
+  },
+  "checked_at": "2026-11-05T12:00:56.042158-05:00"
+}

@@ -1,0 +1,31 @@
+{
+  "outputs/maniskill_paper_suite_20261102/PickCube-v1/status.json": {
+    "state": "RUNNING",
+    "stage": "fig4_stpm100",
+    "task": "PickCube-v1",
+    "gpu": "0",
+    "pid": 3600319,
+    "supervisor_pid": 3264253,
+    "updated": "2026-11-04T17:25:45.730853+08:00",
+    "processes": {
+      "supervisor_pid": {
+        "pid": 3264253,
+        "exists": true,
+        "cmdline": "/tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python /home/hebu/code/mam/RoSE_xmd/scripts/maniskill_paper_suite_20261102/worker.py --task PickCube-v1 --gpu 0 --maniskill /home/hebu/code/mam/ManiSkill --mam-work /home/hebu/code/mam/RoSE_xmd/outputs/ip_pick_md20261028 --archive-host la"
+      },
+      "pid": {
+        "pid": 3600319,
+        "exists": true,
+        "cmdline": "/tmp/rose_xmd_fresh.UrBvll/repo/.venv/bin/python /home/hebu/code/mam/RoSE_xmd/scripts/dit_stc_20261102/STPM/train_STPM.py --config /home/hebu/code/mam/RoSE_xmd/outputs/maniskill_paper_suite_20261102/PickCube-v1/fig4_stpm_config.yaml "
+      }
+    },
+    "log_mtime": "2026-11-05T17:00:41.717609+08:00",
+    "log_tail": "s/it, loss=0.0000]\rEpoch 489:  26%|\u2588\u2588\u258c       | 29/111 [00:44<02:05,  1.53s/it, loss=0.0000]\rEpoch 489:  26%|\u2588\u2588\u258c       | 29/111 [00:46<02:05,  1.53s/it, loss=0.0000]\rEpoch 489:  27%|\u2588\u2588\u258b       | 30/111 [00:46<02:04,  1.53s/it, loss=0.0000]\rEpoch 489:  27%|\u2588\u2588\u258b       | 30/111 [00:47<02:04,  1.53s/it, loss=0.0000]\rEpoch 489:  28%|\u2588\u2588\u258a       | 31/111 [00:47<02:02,  1.54s/it, loss=0.0000]\rEpoch 489:  28%|\u2588\u2588\u258a       | 31/111 [00:49<02:02,  1.54s/it, loss=0.0000]TRAIN step=54200 loss=0.00000336\n\rEpoch 489:  29%|\u2588\u2588\u2589       | 32/111 [00:49<02:01,  1.53s/it, loss=0.0000]\rEpoch 489:  29%|\u2588\u2588\u2589       | 32/111 [00:50<02:01,  1.53s/it, loss=0.0000]\rEpoch 489:  30%|\u2588\u2588\u2589       | 33/111 [00:50<01:59,  1.53s/it, loss=0.0000]\rEpoch 489:  30%|\u2588\u2588\u2589       | 33/111 [00:52<01:59,  1.53s/it, loss=0.0000]\rEpoch 489:  31%|\u2588\u2588\u2588       | 34/111 [00:52<01:57,  1.52s/it, loss=0.0000]\rEpoch 489:  31%|\u2588\u2588\u2588       | 34/111 [00:53<01:57,  1.52s/it, loss=0.0000]\rEpoch 489:  32%|\u2588\u2588\u2588\u258f      | 35/111 [00:53<01:56,  1.53s/it, loss=0.0000]",
+    "epoch": 489
+  },
+  "libero_flags": {
+    "DEPLOYMENT_READY.json": false,
+    "MANISKILL_COMPLETE.json": false
+  },
+  "checked_at": "2026-11-05T17:00:42.494597+08:00"
+}

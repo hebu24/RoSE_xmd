@@ -1,5 +1,7 @@
 # ManiSkill 正文实验补全队列
 
+2026-11-06 01:00更新：Poke图4DiT100完成100k，完整Top3=68.33%，最终单点67.50%；[曲线/权重审计/复现命令](../../artifacts/reproduction_check_20261106/poke_fig4_dit100/README.md)已归档。图4DiT柱57.2%无单任务值，待三任务汇总核实，不能当Poke目标或混500-demo表1。GPU1已自动接Poke STPM100（最近400步），4070 Pick STPM约72.7k/100k；Lift等待STC。42项独立mask尚未开始。[最新巡检](../../artifacts/reproduction_check_20261106/hourly_0100/README.md)。
+
 2026-11-04核查：Pick前置DiT/STC已完成并近似通过，本机worker已进入DP500（约164k/300k）；远端两个worker仍等待对应前置队列。42个单mask训练尚未开始，不把联合模型的结果当作分mask训练结果。最新验收及复现命令见 [核查 README](../../artifacts/reproduction_check_20261104/README.md)。
 
 范围按2026-11-02用户确认：**只复现正文表1、图4、图5，不新增补充材料专属消融**。使用[完整论文](https://arxiv.org/html/2610.23002v1)中的实施细节明确正文实验参数，并参考 `docs/codex/实验训练指令汇总_20261028.md` 的历史脚本。完整可执行清单为 [catalog.json](catalog.json)。

@@ -39,3 +39,7 @@ events.out.tfevents.*
 # Local LIBERO runtime copies and environment installation logs.
 /artifacts/libero_runtime_*/
 /artifacts/libero_deployment_*/*.log
+
+# Local scheduler delivery logs and locks.
+/artifacts/simulation_monitor/deliveries.jsonl
+/artifacts/simulation_monitor/delivery.lock

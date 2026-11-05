@@ -1,5 +1,5 @@
 {
-  "time": "2026-11-05T00:03:32.972026+08:00",
+  "time": "2026-11-06T01:38:47.579148+08:00",
   "ready": false,
   "states": [
     {
@@ -14,8 +14,8 @@
     },
     {
       "task": "PokeCube-v1",
-      "state": "WAITING_UPSTREAM",
-      "stage": "dit_stc"
+      "state": "RUNNING",
+      "stage": "fig4_stpm100"
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "LiftPegUpright-v1": {
+    "pid": {
+      "pid": 33570,
+      "exists": true,
+      "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/dit_stc_20261102/source/train_stc.py --env-id LiftPegUpright-v1 --exp-name stc_500_md300k --seed 1 --cuda --no-track --no-capture-video --demo-path /home/hebu/code/RoSE_xmd/ou"
+    },
+    "supervisor_pid": {
+      "pid": 2936447,
+      "exists": true,
+      "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/dit_stc_20261102/pipeline.py --task LiftPegUpright-v1 --gpu 0 --maniskill /home/hebu/code/ManiSkill --mam-work /home/hebu/code/RoSE_xmd/outputs/mam_lift_poke_20261101/LiftPegU"
+    },
+    "log_tail": "8, 16.86it/s, loss=0.00944]\r  9%|\u2589         | 28411/300000 [3:03:35<4:28:28, 16.86it/s, loss=0.00721]\r  9%|\u2589         | 28412/300000 [3:03:35<4:31:09, 16.69it/s, loss=0.00721]\r  9%|\u2589         | 28412/300000 [3:03:35<4:31:09, 16.69it/s, loss=0.00873]\r  9%|\u2589         | 28413/300000 [3:03:35<4:31:09, 16.69it/s, loss=0.0107] \r  9%|\u2589         | 28414/300000 [3:03:35<4:29:10, 16.82it/s, loss=0.0107]\r  9%|\u2589         | 28414/300000 [3:03:35<4:29:10, 16.82it/s, loss=0.00665]\r  9%|\u2589         | 28415/300000 [3:03:35<4:29:10, 16.82it/s, loss=0.0112] \r  9%|\u2589         | 28416/300000 [3:03:35<4:31:19, 16.68it/s, loss=0.0112]\r  9%|\u2589         | 28416/300000 [3:03:35<4:31:19, 16.68it/s, loss=0.00804]",
+    "log_mtime": "2026-11-04T13:01:14.573681-05:00"
+  },
+  "PokeCube-v1": {
+    "pid": {
+      "pid": 3980632,
+      "exists": true,
+      "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/dit_stc_20261102/source/train_stc.py --env-id PokeCube-v1 --exp-name stc_500_md300k --seed 1 --cuda --no-track --no-capture-video --demo-path /home/hebu/code/RoSE_xmd/outputs/"
+    },
+    "supervisor_pid": {
+      "pid": 2936448,
+      "exists": true,
+      "cmdline": "/home/hebu/code/RoSE_xmd/.venv/bin/python /home/hebu/code/RoSE_xmd/scripts/dit_stc_20261102/pipeline.py --task PokeCube-v1 --gpu 1 --maniskill /home/hebu/code/ManiSkill --mam-work /home/hebu/code/RoSE_xmd/outputs/mam_lift_poke_20261101/PokeCube-v1 --"
+    },
+    "log_tail": "\ufffd\ufffd\u2588\u2588 | 90/100 [20:02<02:12, 13.20s/it]\u001b[A\n\r 91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 91/100 [20:15<01:58, 13.18s/it]\u001b[A\n\r 92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 92/100 [20:28<01:45, 13.14s/it]\u001b[A\n\r 93%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 93/100 [20:41<01:31, 13.11s/it]\u001b[A\n\r 94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 94/100 [20:54<01:18, 13.10s/it]\u001b[A\n\r 95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 95/100 [21:07<01:05, 13.15s/it]\u001b[A\n\r 96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 96/100 [21:20<00:52, 13.20s/it]\u001b[A\n\r 97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 97/100 [21:34<00:39, 13.22s/it]\u001b[A\n\r 98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 98/100 [21:47<00:26, 13.29s/it]\u001b[A\n\r 99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 99/100 [22:01<00:13, 13.31s/it]\u001b[A",
+    "log_mtime": "2026-11-04T13:01:04.714319-05:00"
+  },
+  "libero": [
+    {
+      "gpu": "0",
+      "supervisor_pid": 53806,
+      "completed": [],
+      "state": "WAITING",
+      "stage": "maniskill_and_validated_deployment",
+      "updated": "2026-11-04T13:01:09.247673-05:00"
+    },
+    {
+      "gpu": "1",
+      "supervisor_pid": 53808,
+      "completed": [],
+      "state": "WAITING",
+      "stage": "maniskill_and_validated_deployment",
+      "updated": "2026-11-04T13:01:09.251642-05:00"
+    }
+  ],
+  "libero_ready": true,
+  "barrier_released": false
+}

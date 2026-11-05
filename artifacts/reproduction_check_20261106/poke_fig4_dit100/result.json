@@ -1,0 +1,17 @@
+{
+  "status": "training_complete_figure4_comparison_pending",
+  "completed_updates": 100000,
+  "evaluations": 20,
+  "top3_sr": 0.6833333333333332,
+  "top3_iterations": [
+    65000,
+    75000,
+    100000
+  ],
+  "final_sr": 0.675,
+  "final_sr_at_end": 0.6125,
+  "paper_figure4_dit_bar": 0.572,
+  "paper_comparison": "Figure4(b) shows one DiT bar (57.2%) without per-task values. Do not treat it as a Poke-only target. Await all three tasks and verify aggregation/Top3 scope.",
+  "ce": "Unconditioned DiT; no reference CE recorded or accepted.",
+  "protocol": "100 demonstrations,80 held-out episodes,100k updates,batch64,lr1e-4,seed1,no mask,no RePaint. New solver data and single-GPU implementation differences retained."
+}
