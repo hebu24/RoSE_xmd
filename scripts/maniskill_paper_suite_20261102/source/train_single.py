@@ -1470,6 +1470,15 @@ def stratified_select_demo_indices(
 
 if __name__ == "__main__":
     args = tyro.cli(Args)
+    # Read on child startup so existing durable workers pick up throughput
+    # settings at the next run without interrupting an in-flight experiment.
+    performance_path = Path(__file__).resolve().parents[1] / "runtime_performance.json"
+    requested_eval_envs = args.num_eval_envs
+    if performance_path.exists():
+        performance = json.loads(performance_path.read_text())
+        args.num_eval_envs = int(os.environ.get("ROSE_EVAL_ENVS", performance["num_eval_envs"]))
+        args.num_dataload_workers = int(os.environ.get("ROSE_DATALOAD_WORKERS", performance.get("num_dataload_workers", args.num_dataload_workers)))
+        print(f"[performance] num_eval_envs={args.num_eval_envs} (launcher={requested_eval_envs}); dataload_workers={args.num_dataload_workers}; batch_size={args.batch_size}", flush=True)
     args.action_dim = resolve_action_dim(
         args.action_dim,
         args.demo_path,
@@ -1496,6 +1505,13 @@ if __name__ == "__main__":
     else:
         run_name = args.exp_name
     video_dir = f"runs/{run_name}/videos"
+    Path(f"runs/{run_name}").mkdir(parents=True, exist_ok=True)
+    Path(f"runs/{run_name}/runtime_performance.json").write_text(json.dumps({
+        "num_eval_envs": args.num_eval_envs, "launcher_num_eval_envs": requested_eval_envs,
+        "num_dataload_workers": args.num_dataload_workers,
+        "batch_size": args.batch_size, "total_iters": args.total_iters, "lr": args.lr,
+        "note": "Parallel evaluation preserves source IDs/reset seeds/count/horizon; batched diffusion RNG differs from serial evaluation.",
+    }, indent=2))
 
     assert args.obs_horizon + args.act_horizon - 1 <= args.pred_horizon
     assert args.obs_horizon >= 1 and args.act_horizon >= 1 and args.pred_horizon >= 1
@@ -1788,6 +1804,7 @@ if __name__ == "__main__":
         num_workers=args.num_dataload_workers,
         worker_init_fn=lambda worker_id: worker_init_fn(worker_id, base_seed=args.seed),
         persistent_workers=(args.num_dataload_workers > 0),
+        pin_memory=(args.num_dataload_workers > 0 and device.type == "cuda"),
     )
 
     # ------------------------------------------------------------------------ #
@@ -1959,10 +1976,13 @@ if __name__ == "__main__":
                 )
             with open(Path(writer.log_dir) / "eval_metrics.jsonl", "a") as metrics_file:
                 metrics_file.write(json.dumps({"iteration": iteration,
+                    "num_eval_envs": args.num_eval_envs,
                     "by_mask_slot": {name: {k: float(v) for k,v in summary.items()} for name,summary in per_mask_slot_summary.items()},
                     "success_once": float(np.mean(eval_metrics["success_once"])),
                     "success_at_end": float(np.mean(eval_metrics["success_at_end"])),
                     "ce_all": float(ce_summary["ce_all"]) if ce_summary is not None else None,
+                    "ce_success": float(ce_summary["ce_success"]) if ce_summary is not None else None,
+                    "ce_failed": float(ce_summary["ce_failed"]) if ce_summary is not None else None,
                     "ce_all_l2": float(ce_summary["ce_all_l2"]) if ce_summary is not None else None}) + "\n")
             top_path = Path(writer.log_dir) / "top3.json"
             top = json.loads(top_path.read_text()) if top_path.exists() else []
@@ -2007,6 +2027,28 @@ if __name__ == "__main__":
         start_iteration = int(checkpoint["iteration"])
         best_eval_metrics.update(checkpoint.get("best_eval_metrics", {}))
         batch_sampler.start_iter = start_iteration
+        # Resume plots as well as weights; retain the pre-restart evaluation
+        # points. Older JSONL files only held CE(all), so consult their events.
+        history_file = Path(writer.log_dir) / "eval_metrics.jsonl"
+        if history_file.exists():
+            history = [json.loads(line) for line in history_file.read_text().splitlines() if line.strip()]
+            history = [row for row in history if row["iteration"] <= start_iteration and row.get("ce_all") is not None]
+            legacy = {}
+            if any("ce_success" not in row for row in history):
+                from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+                events = EventAccumulator(str(writer.log_dir), size_guidance={"scalars": 0})
+                events.Reload()
+                for name in ("ce_success", "ce_failed"):
+                    tag = "eval/" + name
+                    if tag in events.Tags()["scalars"]:
+                        legacy[name] = {item.step: item.value for item in events.Scalars(tag)}
+            for row in history:
+                ce_curve_iters.append(int(row["iteration"]))
+                ce_curve_all.append(float(row["ce_all"]))
+                for name, values in (("ce_success", ce_curve_success), ("ce_failed", ce_curve_failed)):
+                    value = row.get(name, legacy.get(name, {}).get(row["iteration"]))
+                    values.append(float(value) if value is not None else float("nan"))
+            print(f"RESUME restored {len(ce_curve_iters)} CE history points", flush=True)
         print(f"RESUME MAM iteration={start_iteration}", flush=True)
     agent.train()
     pbar = tqdm(total=args.total_iters, initial=start_iteration)

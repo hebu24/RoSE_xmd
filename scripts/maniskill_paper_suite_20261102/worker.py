@@ -6,18 +6,22 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];DIT=ROOT/'scripts/dit_
 p=argparse.ArgumentParser();p.add_argument('--task',required=True);p.add_argument('--gpu',required=True)
 p.add_argument('--maniskill',type=Path,required=True);p.add_argument('--mam-work',type=Path,required=True)
 p.add_argument('--archive-host',help='Move only new completed checkpoint copies to verified remote archive')
+p.add_argument('--resume-existing',action='store_true',help='Explicitly resume an unfinished policy from its native latest checkpoint')
+p.add_argument('--auxiliary-masks',action='store_true',help='Second lane: wait for STPM, then claim independent masks in reverse order')
 a=p.parse_args();a.mam_work=a.mam_work.resolve()
 work=ROOT/'outputs/maniskill_paper_suite_20261102'/a.task;work.mkdir(parents=True,exist_ok=True)
 upstream=ROOT/'outputs/dit_stc_20261102'/a.task
-lock=(work/'worker.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+lane_dir=work/'parallel' if a.auxiliary_masks else work
+lane_dir.mkdir(parents=True,exist_ok=True)
+lock=(lane_dir/'worker.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 env={k:v for k,v in os.environ.items() if not k.startswith(('IP_','DP_','STC_'))}
 env.update(CUDA_VISIBLE_DEVICES=a.gpu,OMP_NUM_THREADS='4',MKL_NUM_THREADS='4',PYTHONUNBUFFERED='1',
  HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',WANDB_MODE='disabled',VK_ICD_FILENAMES='/usr/share/vulkan/icd.d/nvidia_icd.json')
 env['PYTHONPATH']=os.pathsep.join(map(str,[HERE/'source',DIT/'source',HERE/'dependencies',HERE,DIT,a.maniskill.resolve()]))
-state={'task':a.task,'gpu':a.gpu,'supervisor_pid':os.getpid(),'completed':[]}
+state={'task':a.task,'gpu':a.gpu,'supervisor_pid':os.getpid(),'completed':[],'auxiliary_masks':a.auxiliary_masks}
 def record(status,stage,**kw):
  state.update(state=status,stage=stage,updated=datetime.datetime.now().astimezone().isoformat(),**kw)
- tmp=work/'status.tmp';tmp.write_text(json.dumps(state,indent=2));tmp.replace(work/'status.json')
+ tmp=lane_dir/'status.tmp';tmp.write_text(json.dumps(state,indent=2));tmp.replace(lane_dir/'status.json')
 def run(name,cmd,child_env=env):
  if (work/(name+'.done')).exists():return
  with (work/(name+'.log')).open('a') as log:
@@ -51,9 +55,21 @@ def archive(name):
  # Only remove duplicate copies produced by THIS worker, after SHA256 equality.
  for f in files:f.unlink()
 def train(job,name):
+ locks=work/'job_locks';locks.mkdir(exist_ok=True)
+ with (locks/(name+'.lock')).open('a') as job_lock:
+  try:fcntl.flock(job_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  except BlockingIOError:
+   record('WAITING_PARALLEL',name,pid=None)
+   fcntl.flock(job_lock,fcntl.LOCK_EX)
+  if (work/(name+'.done')).exists():return
+  _train_locked(job,name)
+def _train_locked(job,name):
  kind=job['kind'];single=kind=='single_mask'
  if (work/(name+'.done')).exists():return
- if (work/'runs'/name).exists():raise RuntimeError('Refusing unfinished existing run '+name)
+ if (work/'runs'/name).exists():
+  latest=work/'runs'/name/'checkpoints/latest.pt'
+  if not a.resume_existing or not latest.is_file():
+   raise RuntimeError('Refusing unfinished existing run without explicit resume and latest checkpoint '+name)
  if single:
   data=work/'mask_data'/name
   run(name+'_prepare',[sys.executable,str(HERE/'prepare100.py'),'--mam-work',str(a.mam_work),'--work',str(work),
@@ -102,6 +118,13 @@ try:
   if s['state']=='FAILED':raise RuntimeError('Upstream DiT/STC failed')
   os.kill(s['supervisor_pid'],0);record('WAITING_UPSTREAM','dit_stc',upstream=str(upstream/'status.json'));time.sleep(30)
  jobs=[j for j in json.loads((HERE/'catalog.json').read_text())['jobs'] if j['task']==a.task]
+ if a.auxiliary_masks:
+  while not (work/'fig4_stpm100.done').exists():
+   main=json.loads((work/'status.json').read_text())
+   if main['state']=='FAILED':raise RuntimeError('Primary lane failed before STPM completion')
+   os.kill(main['supervisor_pid'],0)
+   record('WAITING_STPM','fig4_stpm100',pid=None);time.sleep(30)
+  jobs=list(reversed([j for j in jobs if j['kind']=='single_mask']))
  for job in jobs:
   name=job['id'].split('__',1)[1]
   if (work/(name+'.done')).exists():

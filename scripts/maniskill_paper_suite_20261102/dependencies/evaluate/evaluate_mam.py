@@ -67,13 +67,17 @@ def _extract_final_episode_records(info: dict, num_envs: int | None = None) -> l
     final_info = info.get("final_info") if isinstance(info, dict) else None
     if final_info is None:
         episode_info = info.get("episode") if isinstance(info, dict) else None
-        return [episode_info] if isinstance(episode_info, dict) else []
-    if not isinstance(final_info, dict):
+        if not isinstance(episode_info, dict):
+            return []
+        # NEXT_STEP autoreset exposes a batched episode dict directly. Split it
+        # just like SAME_STEP's final_info; one dict is not one environment.
+        done_mask = info.get("_episode", None)
+    elif not isinstance(final_info, dict):
         return [one_final_info["episode"] for one_final_info in final_info if one_final_info]
-
-    episode_info = final_info["episode"]
+    else:
+        episode_info = final_info["episode"]
+        done_mask = info.get("_final_info", None)
     total_envs = int(num_envs or _infer_batched_env_count(episode_info))
-    done_mask = info.get("_final_info", None)
     if done_mask is None:
         done_indices = list(range(total_envs))
     else:

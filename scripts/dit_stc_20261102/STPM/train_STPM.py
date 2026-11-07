@@ -27,6 +27,7 @@ from utils.generate_state_norm_json import compute_state_stats
 from utils.train_utils import set_seed, save_ckpt, get_normalizer_from_calculated
 from models.rewind_reward_model import RewardTransformer
 from models.clip_encoder import FrozenCLIPEncoder
+from frozen_feature_cache import FrozenFeatureDataset, load_or_build_cache
 
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["WANDB_IGNORE_GLOBS"] = "**/rollout/**"
@@ -36,6 +37,26 @@ def _select_clip_rgb(images: torch.Tensor) -> torch.Tensor:
     if images.shape[2] < 3:
         raise ValueError(f"Expected at least 3 channels for CLIP input, got shape {tuple(images.shape)}")
     return images[:, :, :3, :, :]
+
+
+def _adapt_batch(batch, camera_names):
+    if "image_embeddings" in batch:
+        batch["lengths"] = batch["lengths"].squeeze(-1)
+        return batch
+    return adapt_maniskill_batch_rewind(batch, camera_names=camera_names)
+
+
+def _encode_batch(batch, camera_names, encoder, device):
+    if "image_embeddings" in batch:
+        return (batch["image_embeddings"].to(device, non_blocking=True),
+                batch["text_embeddings"].to(device, non_blocking=True))
+    B, T = batch["image_frames"][camera_names[0]].shape[:2]
+    images = [_select_clip_rgb(batch["image_frames"][key]).flatten(0, 1)
+              for key in camera_names]
+    # The original processor runs on CPU; avoid an unnecessary GPU round trip.
+    embedded = encoder.encode_image(torch.cat(images))
+    return (embedded.view(len(images), B, T, -1).permute(1, 0, 2, 3),
+            encoder.encode_text(batch["tasks"]))
 
 
 def _resolve_repo_path(path_str: str) -> Path:
@@ -191,8 +212,6 @@ class ReWiNDWorkspace:
             state_paths=cfg.general.state_paths,
         )
 
-        dataloader_train = torch.utils.data.DataLoader(dataset_train, **cfg.dataloader)
-        dataloader_val   = torch.utils.data.DataLoader(dataset_val, **cfg.val_dataloader)
         state_normalizer = get_normalizer_from_calculated(
             cfg.general.state_norm_path,
             self.device,
@@ -201,6 +220,38 @@ class ReWiNDWorkspace:
 
         # CLIP encoder
         clip_encoder = FrozenCLIPEncoder(cfg.encoders.vision_ckpt, self.device)
+        if bool(getattr(cfg.train, "cache_frozen_features", True)):
+            all_frames = FrameManiskillDataset(
+                repo_id=cfg.general.repo_id, episodes=sorted(train_eps + val_eps),
+                n_obs_steps=cfg.model.n_obs_steps, frame_gap=cfg.model.frame_gap,
+                image_names=self.camera_names, task_description=self.task_description,
+                state_paths=cfg.general.state_paths,
+            )
+            cache = load_or_build_cache(
+                all_frames, clip_encoder,
+                getattr(cfg.train, "feature_cache_path", self.save_dir / "frozen_clip_features.pt"),
+                batch_size=int(getattr(cfg.train, "feature_cache_batch_size", 128)),
+            )
+            dataset_train = FrozenFeatureDataset(dataset_train, cache)
+            dataset_val = FrozenFeatureDataset(dataset_val, cache)
+            # All training inputs now reside in RAM. Multiprocess IPC costs more
+            # than these small indexed gathers; keep the original batch/shuffle.
+            for loader_cfg in (cfg.dataloader, cfg.val_dataloader):
+                loader_cfg.num_workers = 0
+                loader_cfg.persistent_workers = False
+                if "prefetch_factor" in loader_cfg:
+                    del loader_cfg.prefetch_factor
+            del clip_encoder
+            clip_encoder = None
+            torch.cuda.empty_cache()
+        cfg.train.cache_frozen_features = clip_encoder is None
+        if cfg.train.cache_frozen_features and not hasattr(cfg.train, "max_steps"):
+            # With cached features, 1k updates take seconds rather than minutes.
+            # Avoid saturating disk writeback with ~680MiB native checkpoints.
+            cfg.train.save_every = int(getattr(cfg.train, "cached_save_every", 5000))
+        OmegaConf.save(cfg, self.save_dir / "config.yaml")
+        dataloader_train = torch.utils.data.DataLoader(dataset_train, **cfg.dataloader)
+        dataloader_val = torch.utils.data.DataLoader(dataset_val, **cfg.val_dataloader)
         vis_dim = 512
         txt_dim = 512
 
@@ -254,8 +305,8 @@ class ReWiNDWorkspace:
         val_loss = float("inf")
         step = 0
         start_epoch = 1
-        resume_file = self.save_dir / "checkpoints/reward_latest.pt"
-        if resume_file.exists() and not hasattr(cfg.train, "max_steps"):
+        resume_file = Path(getattr(cfg.train, "resume_from", self.save_dir / "checkpoints/reward_latest.pt"))
+        if resume_file.exists() and (not hasattr(cfg.train, "max_steps") or hasattr(cfg.train, "resume_from")):
             checkpoint = torch.load(resume_file, map_location=self.device, weights_only=False)
             reward_model.load_state_dict(checkpoint["model"])
             reward_optimizer.load_state_dict(checkpoint["optimizer"])
@@ -279,26 +330,14 @@ class ReWiNDWorkspace:
                 for batch in pbar:
                     if step >= int(getattr(cfg.train, "max_steps", cfg.optim.total_steps)):
                         break
-                    batch = adapt_maniskill_batch_rewind(batch, camera_names=self.camera_names)
-
-                    B, T = batch["image_frames"][self.camera_names[0]].shape[:2]
-                    img_list = []
-                    for key in self.camera_names:
-                        imgs = _select_clip_rgb(batch["image_frames"][key]).flatten(0, 1).to(self.device)
-                        img_list.append(imgs)
-                    
-                    lang_strs = batch["tasks"]
+                    batch = _adapt_batch(batch, self.camera_names)
                     trg = batch["targets"].to(self.device)
                     lens = batch["lengths"].to(self.device)
                     state = batch["state"].to(self.device)
                     
                     with torch.no_grad():
                         state = state_normalizer.normalize(state)
-                        # CLIP encoding
-                        imgs_all = torch.cat(img_list, dim=0)  # (N * B * T, C, H, W)
-                        img_emb = clip_encoder.encode_image(imgs_all)  # (N * B * T, D)
-                        img_emb = img_emb.view(len(img_list), B, T, -1).permute(1, 0, 2, 3)  # (B, N, T, D)
-                        lang_emb = clip_encoder.encode_text(lang_strs) # lang_emb: (B, txt_dim)
+                        img_emb, lang_emb = _encode_batch(batch, self.camera_names, clip_encoder, self.device)
 
                     if cfg.model.no_state:
                         state = torch.zeros_like(state, device=self.device)
@@ -335,24 +374,13 @@ class ReWiNDWorkspace:
                 print("running validation...")
                 with torch.no_grad():
                     for batch in dataloader_val:
-                        batch = adapt_maniskill_batch_rewind(batch, camera_names=self.camera_names)
-                        B, T = batch["image_frames"][self.camera_names[0]].shape[:2]
-                        img_list = []
-                        for key in self.camera_names:
-                            imgs = _select_clip_rgb(batch["image_frames"][key]).flatten(0, 1).to(self.device)
-                            img_list.append(imgs)
-                        
-                        lang_strs = batch["tasks"]
+                        batch = _adapt_batch(batch, self.camera_names)
                         trg = batch["targets"].to(self.device)
                         lens = batch["lengths"].to(self.device)
                         state = batch["state"].to(self.device)
                         state = state_normalizer.normalize(state)
 
-                        # CLIP encoding
-                        imgs_all = torch.cat(img_list, dim=0)  # (N * B * T, C, H, W)
-                        img_emb = clip_encoder.encode_image(imgs_all)  # (N * B * T, D)
-                        img_emb = img_emb.view(len(img_list), B, T, -1).permute(1, 0, 2, 3)  # (B, N, T, D)
-                        lang_emb = clip_encoder.encode_text(lang_strs) # lang_emb: (B, txt_dim)
+                        img_emb, lang_emb = _encode_batch(batch, self.camera_names, clip_encoder, self.device)
 
                         if cfg.model.no_state:
                             state = torch.zeros_like(state, device=self.device)

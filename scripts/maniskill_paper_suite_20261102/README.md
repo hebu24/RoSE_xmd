@@ -1,6 +1,10 @@
 # ManiSkill 正文实验补全队列
 
-2026-11-06 01:00更新：Poke图4DiT100完成100k，完整Top3=68.33%，最终单点67.50%；[曲线/权重审计/复现命令](../../artifacts/reproduction_check_20261106/poke_fig4_dit100/README.md)已归档。图4DiT柱57.2%无单任务值，待三任务汇总核实，不能当Poke目标或混500-demo表1。GPU1已自动接Poke STPM100（最近400步），4070 Pick STPM约72.7k/100k；Lift等待STC。42项独立mask尚未开始。[最新巡检](../../artifacts/reproduction_check_20261106/hourly_0100/README.md)。
+2026-11-07吞吐优化：两张4090的STPM已从原生checkpoint切换到冻结CLIP特征缓存，batch/LR/预算保持；稳定训练约30步/秒。后续独立mask默认4环境并行评估、4个DataLoader worker和pin_memory预取，修复batched episode解析，原80回合和初态不变。缓存STPM默认每5000步保存latest，最佳/最终权重规则不变。4070当前任务继续原进程。实测、续训采样差异和回退方法见[优化审计](../../artifacts/gpu_tuning_20261107/README.md)。
+
+本次在4090启用第二mask队列（`--auxiliary-masks --resume-existing`）：等待本任务STPM完成，按反向顺序领取同一catalog中的独立mask；主队列顺向执行。每个job由`job_locks/<name>.lock`互斥，完成标记共享，不增加实验预算或重复训练。副队列状态在`<task>/parallel/status.json`，也需巡检；主队列会等所有唯一job完成后才汇总和放行LIBERO。4070保持单队列。
+
+2026-11-06 20:00更新：4070第二独立mask3D_points0.05约16.7k/100k，15k SR48.75%；Lift DiT100约55.6k，55k SR51.25%；Poke STPM57.6k。三卡正常，中途不验收。首mask0.02完整Top3=76.67%归档保持，42项完成训练1项/运行1项。[本轮证据](../../artifacts/reproduction_check_20261106/hourly_2000/README.md)。
 
 2026-11-04核查：Pick前置DiT/STC已完成并近似通过，本机worker已进入DP500（约164k/300k）；远端两个worker仍等待对应前置队列。42个单mask训练尚未开始，不把联合模型的结果当作分mask训练结果。最新验收及复现命令见 [核查 README](../../artifacts/reproduction_check_20261104/README.md)。
 

@@ -1,6 +1,6 @@
 # LIBERO-10 正文复现队列（2026-11-04）
 
-2026-11-06 01:00实测：两service active，worker均WAITING，READY=true、MANISKILL_COMPLETE=false。部署验证已完成；Poke图4DiT100结束已接STPM，全部ManiSkill依赖尚未完成，继续等待。
+2026-11-06 20:00实测：两service active、worker WAITING，远端READY=true、MANISKILL_COMPLETE=false。部署已全部验证，ManiSkill原队列正常推进，继续等待全部前置，无需重复smoke或提前训练。[本轮证据](../../artifacts/reproduction_check_20261106/hourly_2000/README.md)。
 
 2026-11-05更新：DEPLOYMENT_READY已由 `validate_deployment.py` 在12项检查通过后生成，456份源码/配置已哈希归档；两条worker已重载最新代码，保持WAITING。包括STPM训练、DP/DiT/STC/IP真实batch更新、四种实际仿真与baseline/IP配对RePaint、short0覆盖和native两阶段resume。证据 [validation.json](../../artifacts/libero_deployment_20261104/validation.json)，环境锁定 [freeze](../../artifacts/libero_deployment_20261104/requirements.freeze.txt)，原仓库commit及隔离修改见 [SOURCE](../../artifacts/libero_deployment_20261104/SOURCE.json) / [patch](../../artifacts/libero_deployment_20261104/runtime.patch)。
 

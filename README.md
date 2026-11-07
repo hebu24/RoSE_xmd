@@ -1,8 +1,10 @@
 # RoSE
 
-## 最新巡检：2026-11-06 01:00 +08
+## 最新巡检：2026-11-06 20:00 +08
 
-[Poke图4DiT100](artifacts/reproduction_check_20261106/poke_fig4_dit100/README.md)完成100k，完整Top-3 **68.33%**，曲线/权重审计/复现命令已归档；论文图4仅给汇总柱值，待三任务齐全再核实比较，不混用表1的500-demo目标。GPU1已自动接专属STPM100（最近400步）；4070 Pick STPM约72.7k/100k，GPU0 Lift STC约220.6k/300k（中途Top3=74.67%），正常继续。LIBERO按依赖等待，下次02:00。[本轮证据](artifacts/reproduction_check_20261106/hourly_0100/README.md)。
+三卡正常：4070第二个独立mask **3D_points@0.05** 约16.7k/100k，15k单点SR48.75%；GPU0 Lift DiT100约55.6k/100k，55k单点SR51.25%；GPU1 Poke STPM57.6k/100k。未完成不提前验收。LIBERO已部署验证，继续等待全部ManiSkill前置；无重启或新增删除，下次21:00。[本轮证据](artifacts/reproduction_check_20261106/hourly_2000/README.md)。
+
+[首个Pick独立3D_points@0.02](artifacts/reproduction_check_20261106/pick_fig4_3d002/README.md)已完成100k，完整Top3 **76.67%**，最终单点71.25%，图4聚合验收待齐。六权重远端SHA归档及本机重复副本2.855GiB清理已完成，见[审计](artifacts/storage_cleanup_20261106/README.md)。42项独立mask完成训练1项、运行1项。
 
 ## 已完成结果及部署：2026-11-05 00:00 +08
 
@@ -20,6 +22,7 @@ Poke DiT500已完成，Top-3 **94%**（论文93%）；Lift IP **100%**（论文1
 |---|---:|---:|---:|---|
 | Pick DiT500 | 89.00% | 87.33% | +1.67 | 近似通过 |
 | Pick STC500 | 64.67% | 65.67% | −1.00 | 近似通过；评估步数记录差异见下文链接 |
+| Lift STC500 | 74.67% | 72.67% | +2.00 | SR近似通过；完整300k，legacy CE单列，见最新归档 |
 | Poke STC500 | 90.00% | 91.67% | −1.67 | SR近似通过；legacy CE单列，见最新归档 |
 | Poke IP500 / MAM | 92.00% | 87.67% | +4.33 | 超过目标，保留新数据与单卡协议差异 |
 | Lift DP500 | 92.67% | 86.33% | +6.34 | 超过目标，保留新数据与协议差异 |

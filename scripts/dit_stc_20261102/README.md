@@ -1,6 +1,6 @@
 # ManiSkill 三任务 DiT / STC：六项实验
 
-2026-11-06 01:00更新：Poke STC300k Top3=90%对91.67% SR近似通过，[归档](../../artifacts/reproduction_check_20261105/poke_stc/README.md)保持。Lift STC约220.6k/300k，最新完整220k、中途Top3=74.67%，继续原预算。GPU1已完成Poke图4DiT100并自动接STPM100；未重复启动。
+2026-11-06 20:00更新：六项DiT/STC训练均完成，既有验收保持。后续Lift图4DiT100约55.6k/100k，55k SR51.25%，尚未完成；三卡继续原队列。[本轮证据](../../artifacts/reproduction_check_20261106/hourly_2000/README.md)。
 
 ## 2026-11-04 核查与验收
 
