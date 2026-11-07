@@ -1,8 +1,0 @@
-{
-  "model": "stc",
-  "loss": 1.19661545753479,
-  "parameters": 523244071,
-  "peak_cuda_bytes": 10513605120,
-  "batch": 2,
-  "microbatch": 1
-}

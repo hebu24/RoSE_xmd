@@ -1,6 +1,0 @@
-NEXT                        LEFT          LAST                        PASSED   UNIT                         ACTIVATES
-Fri 2026-11-06 01:04:47 CST 3min 52s left Fri 2026-11-06 00:54:47 CST 6min ago rose-libero-barrier.timer    rose-libero-barrier.service
-Fri 2026-11-06 02:00:00 CST 59min left    Fri 2026-11-06 01:00:27 CST 27s ago  rose-simulation-hourly.timer rose-simulation-hourly.service
-
-2 timers listed.
-Pass --all to see loaded but inactive timers, too.

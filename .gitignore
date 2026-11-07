@@ -1,3 +1,4 @@
+# Python bytecode, test caches, and local environments.
 __pycache__/
 *.py[cod]
 *.so
@@ -5,14 +6,36 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .venv/
+.venv-*/
 venv/
+.cache/
+.hf-cache*/
+.ipynb_checkpoints/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+/build/
+/dist/
 
+# Local datasets, experiment outputs, and runtime files.
 /data/
 /outputs/
 /tmp/
+# Local experiment notes; shared project documentation lives beside the code.
 /docs/
+runs/
+logs/
+checkpoints/
 wandb/
 events.out.tfevents.*
+*.log
+*.log.*
+*.pid
+*.pid.lock
+*.tmp
+# Model weights, serialized datasets, and generated videos.
 *.h5
 *.hdf5
 *.zarr/
@@ -20,15 +43,31 @@ events.out.tfevents.*
 *.pth
 *.safetensors
 *.ckpt
+*.onnx
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.mp4
+*.avi
 
+# Local credentials and agent configuration.
 .env
 .env.*
 !.env.example
+/.aws/
+/.ssh/
+/.codex/
+*.pem
+*.key
 
+# Editor and operating-system files.
 .idea/
 .vscode/
 *.swp
 *~
+.DS_Store
+Thumbs.db
 
 *.egg-info/
 .uv-cache/
@@ -36,10 +75,18 @@ events.out.tfevents.*
 # Matplotlib font caches copied into experiment snapshots.
 **/matplotlib/fontlist-v*.json
 
-# Local LIBERO runtime copies and environment installation logs.
-/artifacts/libero_runtime_*/
-/artifacts/libero_deployment_*/*.log
+# Local experiment outputs, deployment records, snapshots, and audits.
+# Keep these files on disk; remove already tracked outputs with git rm --cached.
+/artifacts/*
+# Baseline launchers require these archived sources and verification manifests.
+!/artifacts/baselines/
+/artifacts/baselines/*
+!/artifacts/baselines/source/
+!/artifacts/baselines/dependencies_remote/
+!/artifacts/baselines/source_sha256.json
+!/artifacts/baselines/local_environment.json
+!/artifacts/baselines/remote_environment.json
 
-# Local scheduler delivery logs and locks.
-/artifacts/simulation_monitor/deliveries.jsonl
-/artifacts/simulation_monitor/delivery.lock
+# Machine-specific performance overrides and collection records.
+/scripts/maniskill_paper_suite_20261102/runtime_performance.json
+/scripts/baselines/md20261028/collection_manifest_*.json
