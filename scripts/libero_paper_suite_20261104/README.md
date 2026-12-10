@@ -1,5 +1,7 @@
 # LIBERO-10 正文复现队列（2026-11-04）
 
+2026-11-09 01:00：Poke修复dense.5完整100k已完成，Top3=92.08%（原81.25%，+10.83pp），6权重与20次评估审计通过；已自动接上.2约10k。4070 Pick约45k，GPU0 Lift.2约25k，均正常。Lift/Pick离线验证全部完成。新增Lift dense.5完整重跑排在其.2和7/15后，保证三任务修复协议齐全；LIBERO继续等待验收。 [证据](../../artifacts/reproduction_check_20261109/hourly_0100/README.md)。
+
 2026-11-06 20:00实测：两service active、worker WAITING，远端READY=true、MANISKILL_COMPLETE=false。部署已全部验证，ManiSkill原队列正常推进，继续等待全部前置，无需重复smoke或提前训练。[本轮证据](../../artifacts/reproduction_check_20261106/hourly_2000/README.md)。
 
 2026-11-05更新：DEPLOYMENT_READY已由 `validate_deployment.py` 在12项检查通过后生成，456份源码/配置已哈希归档；两条worker已重载最新代码，保持WAITING。包括STPM训练、DP/DiT/STC/IP真实batch更新、四种实际仿真与baseline/IP配对RePaint、short0覆盖和native两阶段resume。证据 [validation.json](../../artifacts/libero_deployment_20261104/validation.json)，环境锁定 [freeze](../../artifacts/libero_deployment_20261104/requirements.freeze.txt)，原仓库commit及隔离修改见 [SOURCE](../../artifacts/libero_deployment_20261104/SOURCE.json) / [patch](../../artifacts/libero_deployment_20261104/runtime.patch)。
@@ -57,6 +59,6 @@ cat outputs/libero_paper_suite_20261104/lane{0,1}.status.json
 .venv-libero/bin/python scripts/libero_paper_suite_20261104/worker.py --gpu 1
 ```
 
-本机 `rose-libero-barrier.timer` 每10分钟只读三项ManiSkill正文worker的状态，全为PIPELINE_DONE后写远端 `MANISKILL_COMPLETE.json`。还必须存在验证完成标记 `DEPLOYMENT_READY.json` 才能开训；**不能为了启动而跳过验证写标记**。两个远端服务目前已启用、等待。
+本机 `rose-libero-barrier.timer` 每10分钟只读三项ManiSkill正文worker的状态，全为PIPELINE_DONE且`artifacts/simulation_monitor/maniskill_repairs.json`中的新增修复均resolved并附证据后写远端 `MANISKILL_COMPLETE.json`。还必须存在验证完成标记 `DEPLOYMENT_READY.json` 才能开训；**不能为了启动而跳过验证写标记**。两个远端服务目前已启用、等待。
 
 每小时Codex继续本窗口的设置、手动检查/停止方法见 [自动巡检说明](../../docs/codex/SIMULATION_AUTOMATION.md)。全部仿真实验验收归档前不写COMPLETE。清理审计见 [11月4日清理](../../artifacts/storage_cleanup_20261104/README.md)。

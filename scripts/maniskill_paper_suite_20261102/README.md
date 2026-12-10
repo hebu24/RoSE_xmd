@@ -1,5 +1,7 @@
 # ManiSkill 正文实验补全队列
 
+2026-11-09 01:00：Poke修复dense.5完整100k已完成，Top3=92.08%（原81.25%，+10.83pp），6权重与20次评估审计通过；已自动接上.2约10k。4070 Pick约45k，GPU0 Lift.2约25k，均正常。Lift/Pick离线验证全部完成。新增Lift dense.5完整重跑排在其.2和7/15后，保证三任务修复协议齐全；LIBERO继续等待验收。 [证据](../../artifacts/reproduction_check_20261109/hourly_0100/README.md)。
+
 2026-11-07吞吐优化：两张4090的STPM已从原生checkpoint切换到冻结CLIP特征缓存，batch/LR/预算保持；稳定训练约30步/秒。后续独立mask默认4环境并行评估、4个DataLoader worker和pin_memory预取，修复batched episode解析，原80回合和初态不变。缓存STPM默认每5000步保存latest，最佳/最终权重规则不变。4070当前任务继续原进程。实测、续训采样差异和回退方法见[优化审计](../../artifacts/gpu_tuning_20261107/README.md)。
 
 本次在4090启用第二mask队列（`--auxiliary-masks --resume-existing`）：等待本任务STPM完成，按反向顺序领取同一catalog中的独立mask；主队列顺向执行。每个job由`job_locks/<name>.lock`互斥，完成标记共享，不增加实验预算或重复训练。副队列状态在`<task>/parallel/status.json`，也需巡检；主队列会等所有唯一job完成后才汇总和放行LIBERO。4070保持单队列。

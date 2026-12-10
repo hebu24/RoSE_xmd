@@ -25,6 +25,7 @@ htmlcov/
 /tmp/
 # Local experiment notes; shared project documentation lives beside the code.
 /docs/
+/paper/
 runs/
 logs/
 checkpoints/
@@ -90,3 +91,13 @@ Thumbs.db
 # Machine-specific performance overrides and collection records.
 /scripts/maniskill_paper_suite_20261102/runtime_performance.json
 /scripts/baselines/md20261028/collection_manifest_*.json
+
+# Official HAMSTER/Colosseum checkouts and simulator assets; revisions are in
+# scripts/hamster_colosseum/sources.json (do not vendor videos or checkpoints).
+/third_party/3D_HAMSTER/
+/third_party/robot-colosseum/
+/third_party/PyRep/
+/third_party/RLBench/
+/third_party/CoppeliaSim*/
+/third_party/coppeliasim.tar.xz
+/third_party/3d_flowmatch_actor/

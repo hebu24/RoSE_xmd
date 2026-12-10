@@ -1,10 +1,12 @@
 # RoSE
 
-## 最新巡检：2026-11-06 20:00 +08
+## 2026-11-13：按用户要求清理 takeshi 旧实验输出
 
-三卡正常：4070第二个独立mask **3D_points@0.05** 约16.7k/100k，15k单点SR48.75%；GPU0 Lift DiT100约55.6k/100k，55k单点SR51.25%；GPU1 Poke STPM57.6k/100k。未完成不提前验收。LIBERO已部署验证，继续等待全部ManiSkill前置；无重启或新增删除，下次21:00。[本轮证据](artifacts/reproduction_check_20261106/hourly_2000/README.md)。
+已删除 3,209 个旧权重／训练数据文件，文件总大小约 354.85 GB（330.48 GiB）；保留并逐文件校验 17,503 个结果、配置、日志、曲线和评估轨迹文件（约 1.18 GB）。约 313 MB 的压缩记录备份在 takeshi 和本机各存一份。正在运行的 `outputs/libero1000_20261111` 完整排除，HAMSTER 小时巡检已停用。此次为存储清理，不代表所有论文实验完成；以下历史记录中的旧权重／数据路径可能已失效，不能直接续训或复评。清单及校验见 [清理记录](artifacts/storage_cleanup_20261113/completed.json) 和 [完整文件清单](artifacts/storage_cleanup_20261113/manifest.json)。
 
-[首个Pick独立3D_points@0.02](artifacts/reproduction_check_20261106/pick_fig4_3d002/README.md)已完成100k，完整Top3 **76.67%**，最终单点71.25%，图4聚合验收待齐。六权重远端SHA归档及本机重复副本2.855GiB清理已完成，见[审计](artifacts/storage_cleanup_20261106/README.md)。42项独立mask完成训练1项、运行1项。
+## 最新巡检：2026-11-09 01:00 +08
+
+Poke修复dense.5完整100k已完成，Top3=92.08%（原81.25%，+10.83pp），6权重与20次评估审计通过；已自动接上.2约10k。4070 Pick约45k，GPU0 Lift.2约25k，均正常。Lift/Pick离线验证全部完成。新增Lift dense.5完整重跑排在其.2和7/15后，保证三任务修复协议齐全；LIBERO继续等待验收。 [完整指标、曲线、审计与命令](artifacts/reproduction_check_20261109/hourly_0100/README.md)。
 
 ## 已完成结果及部署：2026-11-05 00:00 +08
 

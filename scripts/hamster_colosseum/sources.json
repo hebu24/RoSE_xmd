@@ -1,0 +1,12 @@
+{
+  "3D_HAMSTER": {"url": "https://github.com/DAVIAN-Robotics/3D_HAMSTER", "commit": "97216a8493f46301bf569d398462b8bb21c458c5"},
+  "planner_weights": {"repo": "DAVIAN-Robotics/3D_HAMSTER", "revision": "ddc5987a56cdcb14e5e2297817612532e46e912b"},
+  "Colosseum": {"url": "https://github.com/robot-colosseum/robot-colosseum", "commit": "098a910ae1d490524adb49b8d50735b00a1a62de"},
+  "PyRep": {"url": "https://github.com/stepjam/PyRep", "commit": "076ca15c57f2495a4194da03565891ab1aaa317e"},
+  "RLBench": {"url": "https://github.com/stepjam/RLBench", "commit": "7c3f425f4a0b6b5ce001ba7246354eb3c70555be"},
+  "backbone_sha256": {
+    "modeling_ditdp.py": "7b388f6f9c9f1522ad1109152dad86c7d07e5fd35eaadc506f9775bf5c247892",
+    "plain_conv.py": "b53d5db2019fe57c9f70f697b19d4392a485c6eed1f12eacd7d6814d27e879f3",
+    "mas_conv2d.py": "3769225dc2cf93306a1a54e8b0e1b38f6bbf6334f42f18d6d5edefb3c63afad9"
+  }
+}

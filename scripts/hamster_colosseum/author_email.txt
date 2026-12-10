@@ -1,0 +1,14 @@
+To: godnpeter@kaist.ac.kr
+Subject: 3D HAMSTER: Colosseum task list and per-task success rates
+
+Dear Dr. Hwang,
+
+Thank you for releasing 3D HAMSTER. We are evaluating your released planner with an alternative downstream policy and would like to make a fair comparison with the Colosseum results in your paper.
+
+Could you please share:
+1. The names of the 11 Colosseum tasks used in your experiments?
+2. The success rates for each individual task, particularly in the unperturbed setting, and per-perturbation results if available?
+
+Thank you for your help.
+
+Best regards

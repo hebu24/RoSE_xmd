@@ -1,5 +1,7 @@
 # ManiSkill 三任务 DiT / STC：六项实验
 
+2026-11-09 01:00：Poke修复dense.5完整100k已完成，Top3=92.08%（原81.25%，+10.83pp），6权重与20次评估审计通过；已自动接上.2约10k。4070 Pick约45k，GPU0 Lift.2约25k，均正常。Lift/Pick离线验证全部完成。新增Lift dense.5完整重跑排在其.2和7/15后，保证三任务修复协议齐全；LIBERO继续等待验收。 [证据](../../artifacts/reproduction_check_20261109/hourly_0100/README.md)。
+
 2026-11-06 20:00更新：六项DiT/STC训练均完成，既有验收保持。后续Lift图4DiT100约55.6k/100k，55k SR51.25%，尚未完成；三卡继续原队列。[本轮证据](../../artifacts/reproduction_check_20261106/hourly_2000/README.md)。
 
 ## 2026-11-04 核查与验收
