@@ -1,0 +1,141 @@
+{
+  "protocol": "See BASELINE_REPRODUCTION.md and the referenced training scripts. SR fields are fractions. Ties use the earliest step in the retained top three.",
+  "runs": {
+    "joint/LiftPegUpright-v1/runs/dit": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 270000,
+      "highest_sr": 0.99,
+      "top3_sr": 0.98333333,
+      "checkpoint": "joint/LiftPegUpright-v1/runs/dit/best.pt",
+      "sha256": "cf3a3d94cba153d70a8c911d696ea7706749afd19af5db03f8336d83a47d5343"
+    },
+    "joint/LiftPegUpright-v1/runs/ip": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 130000,
+      "highest_sr": 1.0,
+      "top3_sr": 0.99666667,
+      "checkpoint": "joint/LiftPegUpright-v1/runs/ip/best.pt",
+      "sha256": "aadeb9dac7f1655f64ea28abe157ce32f1f22bd329f72debec77c4364b90739f"
+    },
+    "joint/LiftPegUpright-v1/runs/stc": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 55000,
+      "highest_sr": 0.73,
+      "top3_sr": 0.73,
+      "checkpoint": "joint/LiftPegUpright-v1/runs/stc/best.pt",
+      "sha256": "c527587b5d21e06e3371f04df6f61cf1734042d02cb0f509a97cedf7b70da4bd"
+    },
+    "joint/PickCube-v1/runs/dit": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 300000,
+      "highest_sr": 0.96,
+      "top3_sr": 0.93666667,
+      "checkpoint": "joint/PickCube-v1/runs/dit/best.pt",
+      "sha256": "8d472b1a35d9033ca8ba94e132b224ee80f33b987095dfb5dcbc202983c84c3b"
+    },
+    "joint/PickCube-v1/runs/ip": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 270000,
+      "highest_sr": 0.92,
+      "top3_sr": 0.91333333,
+      "checkpoint": "joint/PickCube-v1/runs/ip/best.pt",
+      "sha256": "5a9abf7b7e34bf14dcfeb3f3c949a7496179cb0d2935efc401f0ac1c0e280cbe"
+    },
+    "joint/PickCube-v1/runs/stc": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 235000,
+      "highest_sr": 0.68,
+      "top3_sr": 0.65333333,
+      "checkpoint": "joint/PickCube-v1/runs/stc/best.pt",
+      "sha256": "7b7acbcc3031f30096e6d0e729f16678f3391362ac169c40b31ae78a4f630f78"
+    },
+    "joint/PokeCube-v1/runs/dit": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 300000,
+      "highest_sr": 0.92,
+      "top3_sr": 0.90666667,
+      "checkpoint": "joint/PokeCube-v1/runs/dit/best.pt",
+      "sha256": "66cbed9ebfc6f7be8b80cff65811aed164750451176a63e0d08d51ae0da0edc8"
+    },
+    "joint/PokeCube-v1/runs/ip": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 95000,
+      "highest_sr": 0.96,
+      "top3_sr": 0.96,
+      "checkpoint": "joint/PokeCube-v1/runs/ip/best.pt",
+      "sha256": "5adf271c7e6f0e9f36e772deaee1cb359882a794fbfe717534b7d859e20efe59"
+    },
+    "joint/PokeCube-v1/runs/stc": {
+      "episodes_per_eval": 100,
+      "highest_sr_step": 105000,
+      "highest_sr": 0.91,
+      "top3_sr": 0.91,
+      "checkpoint": "joint/PokeCube-v1/runs/stc/best.pt",
+      "sha256": "4da2a71b7c783ca0200bce8cb5b6d188d93a1d572c4cb8674041ab565b7db66c"
+    },
+    "fig4/LiftPegUpright-v1/runs/fig4_3D_points_0p2_rescaled": {
+      "episodes_per_eval": 80,
+      "highest_sr_step": 100000,
+      "highest_sr": 0.7875,
+      "top3_sr": 0.77916667,
+      "checkpoint": "fig4/LiftPegUpright-v1/runs/fig4_3D_points_0p2_rescaled/best.pt",
+      "sha256": "8b32ff0e169d25d48d0ecbace238a2c997b0c671aef400587f9e55a600ffcb45"
+    },
+    "fig4/LiftPegUpright-v1/runs/fig4_3D_points_0p5_rescaled": {
+      "episodes_per_eval": 80,
+      "highest_sr_step": 100000,
+      "highest_sr": 0.8625,
+      "top3_sr": 0.85416667,
+      "checkpoint": "fig4/LiftPegUpright-v1/runs/fig4_3D_points_0p5_rescaled/best.pt",
+      "sha256": "2f42baddbc02ce14d95bb58bdef17fceed93f0313dd11e7cda0e76da4340b9a3"
+    },
+    "fig4/LiftPegUpright-v1/runs/fig4_3D_points_7of15_rescaled": {
+      "episodes_per_eval": 80,
+      "highest_sr_step": 60000,
+      "highest_sr": 0.875,
+      "top3_sr": 0.87083333,
+      "checkpoint": "fig4/LiftPegUpright-v1/runs/fig4_3D_points_7of15_rescaled/best.pt",
+      "sha256": "85a8d96d3625612a4f315a61b30b2718ff9f9cea1133867e638cb84c28fcb96c"
+    },
+    "fig4/PickCube-v1/runs/fig4_3D_points_0p2_rescaled": {
+      "episodes_per_eval": 80,
+      "highest_sr_step": 65000,
+      "highest_sr": 0.7875,
+      "top3_sr": 0.77916667,
+      "checkpoint": "fig4/PickCube-v1/runs/fig4_3D_points_0p2_rescaled/best.pt",
+      "sha256": "4fe9d993f1482a3d104f0b850be80a50657f3d7225b601cca8c073f899edfa27"
+    },
+    "fig4/PickCube-v1/runs/fig4_3D_points_0p5_rescaled": {
+      "episodes_per_eval": 80,
+      "highest_sr_step": 40000,
+      "highest_sr": 0.8125,
+      "top3_sr": 0.79166667,
+      "checkpoint": "fig4/PickCube-v1/runs/fig4_3D_points_0p5_rescaled/best.pt",
+      "sha256": "0352cae838691bfdebf3b917ac0c3e73b3af6a7bfb530af5baf1b5a99900eb4a"
+    },
+    "fig4/PickCube-v1/runs/fig4_3D_points_7of15_rescaled": {
+      "episodes_per_eval": 80,
+      "highest_sr_step": 30000,
+      "highest_sr": 0.75,
+      "top3_sr": 0.73333333,
+      "checkpoint": "fig4/PickCube-v1/runs/fig4_3D_points_7of15_rescaled/best.pt",
+      "sha256": "d52f87d3a76b51a076b3bdb11923e2ff07a368711d525e92695749627be8f671"
+    },
+    "fig4/PokeCube-v1/runs/fig4_3D_points_0p2_rescaled": {
+      "episodes_per_eval": 80,
+      "highest_sr_step": 100000,
+      "highest_sr": 0.925,
+      "top3_sr": 0.9125,
+      "checkpoint": "fig4/PokeCube-v1/runs/fig4_3D_points_0p2_rescaled/best.pt",
+      "sha256": "2c930f2269097cf4d6cea9a380d13ec0ddda525cc49393f8f5d137010f8446c2"
+    },
+    "fig4/PokeCube-v1/runs/fig4_3D_points_7of15_rescaled": {
+      "episodes_per_eval": 80,
+      "highest_sr_step": 75000,
+      "highest_sr": 0.95,
+      "top3_sr": 0.95,
+      "checkpoint": "fig4/PokeCube-v1/runs/fig4_3D_points_7of15_rescaled/best.pt",
+      "sha256": "c27a654283cdf6396c9dd872947fe816197d299ab1602898d31246d356aaef93"
+    }
+  }
+}

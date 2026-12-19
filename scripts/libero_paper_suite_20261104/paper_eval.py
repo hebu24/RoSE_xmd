@@ -1,5 +1,6 @@
 """Fixed-reference evaluation shared by baselines, STC and IP; paired RePaint."""
 import copy
+import random
 from dataclasses import fields
 import json
 from pathlib import Path
@@ -69,7 +70,19 @@ class PaperRuntime:
         original_sample=policy.diffusion.conditional_sample
         collected={};known_holder={};traces={}
         def rollout(**kw):
-            result=original_rollout(**kw)
+            assert kw['env'].num_envs == 1
+            episode_id = int(kw['episodes'][kw['episode_offset']].episode_index)
+            diffusion_seed = int(kwargs['start_seed']) + episode_id
+            py_state, np_state = random.getstate(), np.random.get_state()
+            try:
+                with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+                    random.seed(diffusion_seed)
+                    np.random.seed(diffusion_seed)
+                    torch.manual_seed(diffusion_seed)
+                    result = original_rollout(**kw)
+            finally:
+                random.setstate(py_state)
+                np.random.set_state(np_state)
             for i in range(kw['env'].num_envs):
                 ep=kw['episodes'][kw['episode_offset']+i]
                 stop=int(result['done'][i].int().argmax())+1
@@ -97,7 +110,9 @@ class PaperRuntime:
                 policy.diffusion.conditional_sample=sample
             call=dict(kwargs);call.update(preprocessor=pre,postprocessor=post)
             result=self.native(**call)
-            for row in result['per_episode']:row.update(collected[row['mam_episode_index']])
+            for row in result['per_episode']:
+                row.update(collected[row['mam_episode_index']])
+                row['diffusion_seed'] = int(kwargs['start_seed']) + row['mam_episode_index']
             for metric in ['ce_l2','ce_legacy']:
                 for success_only,label in [(False,'all'),(True,'success')]:
                     values=[r[metric] for r in result['per_episode'] if r[metric] is not None and (not success_only or r['success'])]
