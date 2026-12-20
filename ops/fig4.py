@@ -16,7 +16,8 @@ suite = root / "scripts/maniskill_paper_suite_20261102"
 debug = root / "scripts/dense_mask_debug_20261108"
 dit = root / "scripts/dit_stc_20261102"
 task = sys.argv[1]
-out = Path("/grogu/user/buh/outputs/rose-paper-dec10") / "fig4" / task
+review = os.environ.get("ROSE_REVIEW_CELL")
+out = (Path(os.environ["TMPDIR"]) / "fig4" if review else Path("/grogu/user/buh/outputs/rose-paper-dec10/fig4")) / task
 out.mkdir(parents=True, exist_ok=True)
 lock = (out / "task.lock").open("a")
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -69,7 +70,9 @@ if not (stpm / "validated").exists():
     (stpm/"validated").write_text("100000\n")
 env["PYTHONPATH"] = os.pathsep.join(map(str,[debug/"rescaled",suite/"source",dit/"source",suite/"dependencies",suite,dit,root/"ManiSkill"]))
 for tag, ratio in [("0p5",0.5),("0p2",0.2),("7of15",7/15)]:
-    if task == "PokeCube-v1" and tag == "0p5":
+    if review and tag != review:
+        continue
+    if not review and task == "PokeCube-v1" and tag == "0p5":
         continue
     name = "fig4_3D_points_"+tag
     result = out / (name+".json")
@@ -77,7 +80,12 @@ for tag, ratio in [("0p5",0.5),("0p2",0.2),("7of15",7/15)]:
         continue
     masks = out / "mask_data" / name
     if not (masks/"manifest.json").exists():
-        subprocess.run([sys.executable,str(suite/"prepare100.py"),"--mam-work",str(out),"--work",str(out),
+        prepare = [str(suite/"prepare100.py")]
+        if review:
+            ids = base / "normalization-train-ids.json"
+            ids.write_text(json.dumps(list(range(100))))
+            prepare = [str(root/"ops/repair-dec20/train_split.py"), *prepare, str(ids)]
+        subprocess.run([sys.executable,*prepare,"--mam-work",str(out),"--work",str(out),
             "--mask-type","3D_points","--ratio",str(ratio),"--tag",name],cwd=out,env=env,check=True)
     args = json.loads((archive/task/(name+".json")).read_text())["args"]
     args.update(demo_path=str(masks/"train.h5"),test_demo_path=str(masks/"eval.h5"),

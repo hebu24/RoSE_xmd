@@ -13,7 +13,8 @@ root = Path("/home/buh/rose-paper-dec10")
 data = Path("/grogu/user/buh/data/rose-paper-dec10")
 out = Path("/grogu/user/buh/outputs/rose-paper-dec10")
 task = sys.argv[1]
-work = out / "joint" / task
+review = os.environ.get("ROSE_REVIEW_CELL")
+work = (Path(os.environ["TMPDIR"]) if review else out) / "joint" / task
 work.mkdir(parents=True, exist_ok=True)
 lock = (work/"worker.lock").open("a")
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -26,15 +27,25 @@ def run(command):
 def paths(*items):
     env["PYTHONPATH"] = os.pathsep.join(map(str,[*items,ms]))
 paths(base/"dependencies",base)
+if review:
+    original = json.loads((out/"joint"/task/"data/manifest.json").read_text())
 if not (work/"data/manifest.json").exists():
     replay = Path((data/"ms"/task/"replay.done").read_text().strip())
     command = [base/"prepare.py", replay, work/"data"]
+    if review:
+        replay = Path(original["source"])
+        ids = work / "normalization-train-ids.json"
+        ids.write_text(json.dumps(original["source_ids"]["train"]))
+        command = [root/"ops/repair-dec20/train_split.py",base/"prepare.py",ids,replay,work/"data"]
     if task!="PickCube-v1":
         command += ["--task",task,"--maniskill",ms]
     run(command)
-if not (work/"raw_data/manifest.json").exists():
+if review:
+    prepared = json.loads((work/"data/manifest.json").read_text())
+    assert all(prepared[k] == original[k] for k in ("source_sha256","source_ids","source_seeds"))
+if not review and not (work/"raw_data/manifest.json").exists():
     run([dit/"prepare_raw.py","--mam-work",work,"--output",work/"raw_data"])
-stpm = work/"stpm"
+stpm = (out/"joint"/task if review else work)/"stpm"
 if not (stpm/"validated").exists():
     cfg = OmegaConf.load(work/"stpm_config.yaml")
     cfg.encoders.vision_ckpt = str(data/"clip-vit-base-patch32")
@@ -49,6 +60,8 @@ if not (stpm/"validated").exists():
     del payload
     (stpm/"validated").write_text("100000\n")
 for method in ("ip","dit","stc"):
+    if review and method != review:
+        continue
     marker = work/(method+".done")
     if marker.exists():
         continue

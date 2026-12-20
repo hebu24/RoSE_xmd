@@ -71,7 +71,10 @@ def verify_state(ck):
 def park(job, method, target, notice):
     run = OUT / method
     job_processes = batch_processes(job)
-    batch, = (p for p in job_processes if f"/job{job}/slurm_script" in command(p))
+    def is_batch_shell(pid):
+        return (f"/job{job}/slurm_script" in command(pid)
+                or command(pid).strip() == f"bash ops/job.sh policy {method}")
+    batch, = (p for p in job_processes if is_batch_shell(p))
     owner, = (p for p in job_processes if f"/ops/policy.py {method} " in command(p))
     assert Path(f"/proc/{owner}").stat().st_uid == os.getuid()
     while True:
@@ -82,7 +85,7 @@ def park(job, method, target, notice):
                 break
         time.sleep(2)
     # Stop the shell first so that reaping the training child does not end the job.
-    assert owner in batch_processes(job) and f"/job{job}/slurm_script" in command(batch)
+    assert owner in batch_processes(job) and is_batch_shell(batch)
     os.kill(batch, signal.SIGSTOP)
     for _ in range(50):
         if state(batch) in ("T", "t"):
@@ -121,11 +124,12 @@ def park(job, method, target, notice):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=["dit", "ip_random"])
+    parser.add_argument("method", choices=["dp", "dit", "stc", "ip_random"])
     parser.add_argument("target", type=int)
+    parser.add_argument("--receipt-dir", default="manual-dec19")
     args = parser.parse_args()
     job = os.environ["SLURM_JOB_ID"]
-    notice = OUT / "manual-dec19" / (job + ".json")
+    notice = OUT / args.receipt_dir / (job + ".json")
     notice.parent.mkdir(exist_ok=True)
     if not notice.exists():
         park(job, args.method, args.target, notice)
