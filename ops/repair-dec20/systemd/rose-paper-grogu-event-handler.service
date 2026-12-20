@@ -1,0 +1,9 @@
+[Unit]
+Description=Wake Codex for queued RoSE events
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/hebu/code/RoSE_xmd
+ExecStart=/usr/bin/python3 /home/hebu/code/RoSE_xmd/tmp/grogu_paper/events/events.py handle
+UMask=0077
+TimeoutStartSec=3h
