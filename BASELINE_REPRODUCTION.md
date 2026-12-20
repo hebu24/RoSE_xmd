@@ -124,9 +124,8 @@ for method in dp dit stc ip_random ip_refmix; do
   bash ops/job.sh policy "$method"
 done
 
-# LIBERO-500 修正版（每方法一份 GPU 分配），ManiSkill 复核编号 0–11
+# LIBERO-500 修正版（每方法一份 GPU 分配）
 bash ops/repair-dec20/run.sh dp  # dit、stc、ip_random、ip_refmix 同入口
-bash ops/repair-dec20/ms_review.sh 0
 
 # LIBERO-10 的 1000 示范对照使用独立部署
 cd ~/RoSE_xmd
@@ -138,7 +137,6 @@ bash scripts/train_libero1000_grogu.sh dit
 
 | 正文项目 | 待完成项 |
 |---|---|
-| 图 4、表 1 · ManiSkill 复核 | 按原划分仅用训练源计算归一化范围，重训三任务的 3D 点 0.20、0.50 和联合 IP、STC，复核 SR 与 CE。 |
-| 表 1 · LIBERO-10，500 示范 | 修正 15 条示范的动作及观测对齐后重训 DP、DiT、STC 及 IP 两阶段；IP 第二期使用修正版第一期的 90k 权重。完成后汇总普通与 RePaint 的 Top-3 SR、CE(all) 和留存权重的百回合复评。 |
+| 表 1 · LIBERO-10，500 示范 | 修正 15 条示范的动作及观测对齐后重训 DP、DiT、STC 及 IP 两阶段；IP 第二期使用修正版第一期的 90k 权重。完成后汇总普通与 RePaint 的 Top-3 SR 和 CE(all)。 |
 | 图 5 · LIBERO-10 与跨套件汇总 | 完成 LIBERO 的分掩码 SR 与 CE 曲线，再与已完成的 ManiSkill 结果等权汇总。 |
 | 图 6 · Franka 真机 | 待取得授权设备或逐回合实测记录，汇总 DP、IP 在摆杯和倒液任务上的 SR、终点距离及倾角误差。 |

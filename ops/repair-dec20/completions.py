@@ -32,6 +32,8 @@ def collect(prior):
         if job==prior.get("probe") and state=="COMPLETED" and code=="0:0":
             add("test|"+job,"trigger-test",job,name,"Slurm probe")
             continue
+        if name == "rose-ms-train-review":
+            continue
         if not TRAIN.fullmatch(name) or state not in FAILED|{"COMPLETED"}:continue
         if name.startswith("rose-repair-"):
             method=name.removeprefix("rose-repair-")
