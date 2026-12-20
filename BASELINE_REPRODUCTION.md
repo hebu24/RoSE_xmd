@@ -124,7 +124,8 @@ for method in dp dit stc ip_random ip_refmix; do
   bash ops/job.sh policy "$method"
 done
 
-# LIBERO-500 修正版（每方法一份 GPU 分配）
+# LIBERO-500 修正版，每种方法占一张卡。DP、DiT 从第 1001 步起用微批 32（有效批次 128）；
+# STC 从第 3001 步、IP 第一期从第 4001 步起用微批 24（有效批次 96）。
 bash ops/repair-dec20/run.sh dp  # dit、stc、ip_random、ip_refmix 同入口
 
 # LIBERO-10 的 1000 示范对照使用独立部署

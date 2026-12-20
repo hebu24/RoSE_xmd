@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from dataset import DATA, build, digest, read
+from microbatch import choose
 
 ROOT = Path("/home/buh/rose-paper-dec10")
 OUT = Path("/grogu/user/buh/outputs/rose-paper-dec10")
@@ -55,6 +56,7 @@ def run(method):
     trainer = ROOT / "ops/train_mam_windows.py" if method in {"stc","ip_random","ip_refmix"} else SUITE / "train_recovery.py"
     env = dict(os.environ, ROSE_STOP_AT_STEP=str(target))
     ck = output / "checkpoints/last"
+    step = 0
     if ck.is_dir():
         parent = ck.resolve(strict=True)
         step = checkpoint_step(parent)
@@ -75,7 +77,8 @@ def run(method):
     elif method == "ip_refmix":
         parent = (WORK / "ip_random/checkpoints/last").resolve(strict=True)
         assert read(WORK/"ip_random.done.json")["step"] == 90000
-        assert checkpoint_step(parent) == 90000
+        step = checkpoint_step(parent)
+        assert step == 90000
         seed = scratch / "stage2_seed" / parent.name
         shutil.copytree(parent, seed)
         cfg["resume"] = True
@@ -86,7 +89,23 @@ def run(method):
         if output.exists():
             raise RuntimeError(f"Inspect unfinished attempt with no committed checkpoint: {output}")
         cmd = [str(trainer), "--config_path="+str(config)]
-    print("Starting corrected training",method,target,flush=True)
+    selection = choose(method, cfg, trainer, scratch)
+    env["ROSE_MICROBATCH"] = str(selection["microbatch"])
+    selection.update(checkpoint_step=step, first_new_update=step+1, target=target,
+                     job=os.environ["SLURM_JOB_ID"], slurm_step=os.environ.get("SLURM_STEP_ID", "batch"))
+    # Remove only a rolled-back training suffix, after verifying the checkpoint,
+    # while run.sh holds this method's exclusive lock. Completed evals stay intact.
+    train_log = output / "logs/train_metrics.jsonl"
+    if ck.is_dir() and train_log.exists():
+        lines = train_log.read_text().splitlines(keepends=True)
+        kept = [line for line in lines if json.loads(line)["step"] <= step]
+        if len(kept) != len(lines):
+            tmp = train_log.with_suffix(".next")
+            tmp.write_text("".join(kept))
+            tmp.replace(train_log)
+    record = WORK / f"microbatch-{method}-{selection['job']}-{selection['slurm_step']}-{step}.json"
+    dump(record, selection)
+    print("Starting corrected training", json.dumps(selection), flush=True)
     subprocess.run([sys.executable, *cmd], env=env, check=True)
     assert checkpoint_step(ck.resolve(strict=True)) == target
     rows = [json.loads(line) for line in (output/"logs/eval_metrics.jsonl").read_text().splitlines()]

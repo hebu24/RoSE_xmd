@@ -14,11 +14,15 @@ FAILED = {"FAILED","TIMEOUT","OUT_OF_MEMORY","NODE_FAIL","PREEMPTED","CANCELLED"
 def collect(prior):
     now = int(time.time())
     events = {}
+    handoff = ROOT/"microbatch-handoff.json"
+    planned = json.loads(handoff.read_text()) if handoff.is_file() else {}
     def add(key, kind, job, name, detail):
         events[key] = dict(key=key,kind=kind,job=job,name=name,detail=detail)
     for p in ROOT.glob("terminal-*"):
         if p.suffix == ".next" or p.stat().st_mtime < prior["floor"]: continue
         method, step, status = p.read_text().split()
+        if planned.get(method) == step:
+            continue
         job = step.split("-")[0]
         kind = "training-completed" if status=="0" else "training-interrupted"
         add(f"{method}|{step}",kind,job,method,"worker exit "+status)
@@ -37,6 +41,8 @@ def collect(prior):
         if not TRAIN.fullmatch(name) or state not in FAILED|{"COMPLETED"}:continue
         if name.startswith("rose-repair-"):
             method=name.removeprefix("rose-repair-")
+            if planned.get(method) == f"{job}-batch":
+                continue
             if any(v["job"]==job and v["name"]==method for v in events.values()):continue
         kind="training-completed" if state=="COMPLETED" and code=="0:0" else "training-interrupted"
         add("slurm|"+job+"|"+end,kind,job,name,state+" "+code)

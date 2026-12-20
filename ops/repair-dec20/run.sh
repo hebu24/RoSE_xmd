@@ -39,6 +39,5 @@ pkg="$envdir/lib/python3.12/site-packages/libero/libero"
 printf 'benchmark_root: %s\nbddl_files: %s/bddl_files\ninit_states: %s/init_files\ndatasets: %s\nassets: %s\n' "$pkg" "$pkg" "$pkg" "$data" "$LIBERO_ASSETS_PATH" > "$LIBERO_CONFIG_PATH/config.yaml"
 tar -xf /grogu/user/buh/cache/rose-transformers-5.5.4.tar -C "$scratch/packages"
 export PYTHONPATH="$scratch/packages:$root/artifacts/libero_runtime_20261104/lerobot/src"
-export ROSE_MICROBATCH=1
 nvidia-smi --query-gpu=uuid,name,memory.total --format=csv
 "$envdir/bin/python" "$root/ops/repair-dec20/train.py" "$method"
