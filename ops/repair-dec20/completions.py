@@ -20,7 +20,10 @@ def collect(prior):
         events[key] = dict(key=key,kind=kind,job=job,name=name,detail=detail)
     for p in ROOT.glob("terminal-*"):
         if p.suffix == ".next" or p.stat().st_mtime < prior["floor"]: continue
-        method, step, status = p.read_text().split()
+        fields = p.read_text().split()
+        if len(fields) != 3:
+            continue
+        method, step, status = fields
         if planned.get(method) == step:
             continue
         job = step.split("-")[0]
@@ -28,6 +31,23 @@ def collect(prior):
         add(f"{method}|{step}",kind,job,method,"worker exit "+status)
     # A wall time or node failure can prevent the worker's EXIT trap from running.
     start = datetime.fromtimestamp(max(prior["floor"],prior["cursor"]-86400)).strftime("%Y-%m-%dT%H:%M:%S")
+    # A full output volume can prevent the receipt while the parent stays live.
+    steps = subprocess.check_output(["sacct", "-nP", "-j", "4278751,4278753",
+        "-o", "JobIDRaw,JobName%80,State%60,ExitCode,End"], text=True, timeout=40)
+    for row in steps.splitlines():
+        jid, name, state, code, end = row.split("|")[:5]
+        if not re.fullmatch(r"(4278751|4278753)\.\d+", jid) or not name.startswith("rose-repair-"):
+            continue
+        state = state.split()[0]
+        if state not in FAILED | {"COMPLETED"} or end < start:
+            continue
+        parent, number = jid.split(".")
+        method = name.removeprefix("rose-repair-")
+        step = f"{parent}-{number}"
+        key = f"{method}|{step}"
+        if planned.get(method) != step and key not in events:
+            kind = "training-completed" if state == "COMPLETED" and code == "0:0" else "training-interrupted"
+            add(key, kind, parent, method, f"step {number} {state} {code}")
     rows = subprocess.check_output(["sacct","--duplicates","-XnP","-S",start,"-u","buh",
                          "-o","JobIDRaw,JobName%110,State%60,ExitCode,End"],text=True,timeout=40)
     for row in rows.splitlines():

@@ -14,6 +14,7 @@ flock -n 8 || exit 73
 jobkey="$SLURM_JOB_ID-${SLURM_STEP_ID:-batch}"
 finish() {
     status=$?
+    if [[ "$status" == 0 && ! -s "$out/$method.done.json" ]]; then status=1; fi
     if [[ -n "${scratch:-}" && -d "$scratch" ]]; then rm -rf -- "$scratch"; fi
     printf '%s %s %s\n' "$method" "$jobkey" "$status" > "$out/terminal-$method-$jobkey.next"
     mv "$out/terminal-$method-$jobkey.next" "$out/terminal-$method-$jobkey"
