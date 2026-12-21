@@ -16,6 +16,10 @@ def collect(prior):
     events = {}
     handoff = ROOT/"microbatch-handoff.json"
     planned = json.loads(handoff.read_text()) if handoff.is_file() else {}
+    allocation_file = ROOT / "blackwell-allocations.json"
+    allocations = json.loads(allocation_file.read_text()) if allocation_file.exists() else {}
+    def scheduled_handoff(method, step):
+        return step in (planned.get(method), allocations.get(method, {}).get("previous_step"))
     def add(key, kind, job, name, detail):
         events[key] = dict(key=key,kind=kind,job=job,name=name,detail=detail)
     for p in ROOT.glob("terminal-*"):
@@ -24,7 +28,7 @@ def collect(prior):
         if len(fields) != 3:
             continue
         method, step, status = fields
-        if planned.get(method) == step:
+        if scheduled_handoff(method, step):
             continue
         job = step.split("-")[0]
         kind = "training-completed" if status=="0" else "training-interrupted"
@@ -32,11 +36,12 @@ def collect(prior):
     # A wall time or node failure can prevent the worker's EXIT trap from running.
     start = datetime.fromtimestamp(max(prior["floor"],prior["cursor"]-86400)).strftime("%Y-%m-%dT%H:%M:%S")
     # A full output volume can prevent the receipt while the parent stays live.
-    steps = subprocess.check_output(["sacct", "-nP", "-j", "4278751,4278753",
+    parents = {"4278751", "4278753"} | {v["parent"] for v in allocations.values()}
+    steps = subprocess.check_output(["sacct", "-nP", "-j", ",".join(sorted(parents)),
         "-o", "JobIDRaw,JobName%80,State%60,ExitCode,End"], text=True, timeout=40)
     for row in steps.splitlines():
         jid, name, state, code, end = row.split("|")[:5]
-        if not re.fullmatch(r"(4278751|4278753)\.\d+", jid) or not name.startswith("rose-repair-"):
+        if not re.fullmatch(r"\d+\.\d+", jid) or jid.split(".")[0] not in parents or not name.startswith("rose-repair-"):
             continue
         state = state.split()[0]
         if state not in FAILED | {"COMPLETED"} or end < start:
@@ -45,7 +50,7 @@ def collect(prior):
         method = name.removeprefix("rose-repair-")
         step = f"{parent}-{number}"
         key = f"{method}|{step}"
-        if planned.get(method) != step and key not in events:
+        if not scheduled_handoff(method, step) and key not in events:
             kind = "training-completed" if state == "COMPLETED" and code == "0:0" else "training-interrupted"
             add(key, kind, parent, method, f"step {number} {state} {code}")
     rows = subprocess.check_output(["sacct","--duplicates","-XnP","-S",start,"-u","buh",
@@ -61,7 +66,7 @@ def collect(prior):
         if not TRAIN.fullmatch(name) or state not in FAILED|{"COMPLETED"}:continue
         if name.startswith("rose-repair-"):
             method=name.removeprefix("rose-repair-")
-            if planned.get(method) == f"{job}-batch":
+            if scheduled_handoff(method, f"{job}-batch"):
                 continue
             if any(v["job"]==job and v["name"]==method for v in events.values()):continue
         kind="training-completed" if state=="COMPLETED" and code=="0:0" else "training-interrupted"
