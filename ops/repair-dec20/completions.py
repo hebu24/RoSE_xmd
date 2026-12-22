@@ -19,7 +19,8 @@ def collect(prior):
     allocation_file = ROOT / "blackwell-allocations.json"
     allocations = json.loads(allocation_file.read_text()) if allocation_file.exists() else {}
     def scheduled_handoff(method, step):
-        return step in (planned.get(method), allocations.get(method, {}).get("previous_step"))
+        previous = allocations.get(method, {})
+        return step in (planned.get(method), previous.get("previous_step")) or step in previous.get("retired_steps", [])
     def add(key, kind, job, name, detail):
         events[key] = dict(key=key,kind=kind,job=job,name=name,detail=detail)
     for p in ROOT.glob("terminal-*"):

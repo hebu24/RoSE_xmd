@@ -52,9 +52,15 @@ def run(method):
     target = 90000 if method == "ip_random" else cfg["steps"]
     assert cfg["seed"] == 1000 and cfg["eval"]["n_episodes"] == 50
     config = WORK / f"{method}.json"
-    dump(config, cfg)
     trainer = ROOT / "ops/train_mam_windows.py" if method in {"stc","ip_random","ip_refmix"} else SUITE / "train_recovery.py"
     env = dict(os.environ, ROSE_STOP_AT_STEP=str(target))
+    if (method in {"dp", "dit", "stc", "ip_refmix"}
+            and int(os.environ.get("SLURM_CPUS_PER_TASK", 0)) >= 8
+            and int(os.environ.get("SLURM_MEM_PER_NODE", 0)) >= 81920):
+        cfg["num_workers"] = 8
+        env["ROSE_CACHE_FRAMES"] = "1"
+        trainer = ROOT / "ops/repair-dec20/train_cached.py"
+    dump(config, cfg)
     ck = output / "checkpoints/last"
     step = 0
     if ck.is_dir():
@@ -89,7 +95,11 @@ def run(method):
         if output.exists():
             raise RuntimeError(f"Inspect unfinished attempt with no committed checkpoint: {output}")
         cmd = [str(trainer), "--config_path="+str(config)]
-    selection = choose(method, cfg, trainer, scratch)
+    if ck.is_dir():
+        # Native resume reads the original saved configuration, including its old worker count.
+        cmd.append("--num_workers=" + str(cfg["num_workers"]))
+    selection = choose(method, cfg, trainer, scratch, env)
+    selection.update(num_workers=cfg["num_workers"], cache_frames=env.get("ROSE_CACHE_FRAMES") == "1")
     env["ROSE_MICROBATCH"] = str(selection["microbatch"])
     selection.update(checkpoint_step=step, first_new_update=step+1, target=target,
                      job=os.environ["SLURM_JOB_ID"], slurm_step=os.environ.get("SLURM_STEP_ID", "batch"))

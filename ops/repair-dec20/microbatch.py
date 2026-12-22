@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 
-def choose(method, cfg, trainer, scratch):
+def choose(method, cfg, trainer, scratch, base_env=None):
     gpu = subprocess.check_output(
         ["nvidia-smi", "--query-gpu=name,uuid,memory.total", "--format=csv,noheader"],
         text=True,
@@ -20,7 +20,7 @@ def choose(method, cfg, trainer, scratch):
                      log_freq=1, save_checkpoint=False)
         config.write_text(json.dumps(trial))
         log = scratch / f"probe-{micro}.log"
-        env = dict(os.environ, ROSE_MICROBATCH=str(micro), ROSE_STOP_AT_STEP="6")
+        env = dict(base_env if base_env is not None else os.environ, ROSE_MICROBATCH=str(micro), ROSE_STOP_AT_STEP="6")
         with log.open("w") as stream:
             result = subprocess.run([sys.executable, str(trainer), "--config_path="+str(config)],
                                     env=env, stdout=stream, stderr=subprocess.STDOUT)
