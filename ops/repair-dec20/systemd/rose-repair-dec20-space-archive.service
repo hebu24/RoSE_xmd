@@ -1,0 +1,5 @@
+[Unit]
+Description=Archive closed RoSE repair-dec20 weights under low disk space
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/hebu/code/RoSE_xmd/tmp/grogu_paper/events/archive_batch.sh

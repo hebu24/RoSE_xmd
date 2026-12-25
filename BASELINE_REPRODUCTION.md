@@ -79,6 +79,18 @@
 | DP | 95.33% | 94.00% | 60.00% |
 | DiT | 93.33% | 92.67% | 59.67% |
 
+### 表 1 · LIBERO-10，500 条示范（修正版）
+
+每轮固定 50 回合，SR 取成功率最高三轮的平均值，CE(all) 单独取最低三轮的平均值。DP、DiT 各有 40 轮；IP 使用第二期 18 轮。论文只给出一行 RePaint，未逐一列出各底座的成绩。
+
+| 方法 | 本次 Top-3 SR | 论文普通 SR | 本次 CE(all) | 本次 RePaint SR | 本次 RePaint CE(all) |
+|---|---:|---:|---:|---:|---:|
+| DP | 99.33% | 60.00% | 0.04050 | 71.33% | 0.01517 |
+| DiT | 91.33% | 59.67% | 0.05329 | 70.67% | 0.02039 |
+| IP | 95.33% | 64.67% | 0.03863 | 70.00% | 0.02674 |
+
+论文 IP 的普通 CE(all) 为 0.045；论文 RePaint 行为 51.33% 和 0.026。DP、DiT、IP 的普通 SR 均高于原文。STC 待完成后补入。
+
 ## 3. 复现命令
 
 在 Grogu 已分配的 GPU 作业内运行。下列仓库脚本从项目根目录执行，使用已配置的模拟器环境和对应数据。
@@ -135,10 +147,19 @@ bash scripts/train_libero1000_grogu.sh dp
 bash scripts/train_libero1000_grogu.sh dit
 ```
 
+### LIBERO-500 代码位置
+
+| 用途 | 入口 |
+|---|---|
+| 训练和断点恢复 | [run.sh](ops/repair-dec20/run.sh) 启动 [train.py](ops/repair-dec20/train.py)，后者校验已有断点、选择微批大小并启动训练。 |
+| 数据修复与加速 | [dataset.py](ops/repair-dec20/dataset.py) 修复示范对齐；[fast_frames.py](ops/repair-dec20/fast_frames.py) 和 [train_cached.py](ops/repair-dec20/train_cached.py) 实现节点本地帧缓存。 |
+| 本批次验收与资源回收 | [reconcile_dec24.py](tmp/grogu_paper/reconcile_dec24.py) 核对完成回执和逐轮评测，计算 Top-3 指标，并管理这批实验的 Slurm 分配。历史迁移脚本 `switch_once.py` 和 `transfer-dec21.py` 含当时的作业编号。 |
+| Takeshi 归档 | [归档入口](tmp/grogu_paper/events/archive_batch.sh) 调用已完成方法和低空间归档脚本；[systemd 配置](ops/repair-dec20/systemd/) 提供对应定时器。 |
+
 ## 4. 待完成实验
 
 | 正文项目 | 待完成项 |
 |---|---|
-| 表 1 · LIBERO-10，500 示范 | 修正 15 条示范的动作及观测对齐后重训 DP、DiT、STC 及 IP 两阶段；IP 第二期使用修正版第一期的 90k 权重。完成后汇总普通与 RePaint 的 Top-3 SR 和 CE(all)。 |
+| 表 1 · LIBERO-10，500 示范 | 修正版 DP、DiT、IP 已完成。待 STC 达到 300k 后核对 150 轮评测并汇总 Top-3 SR 和 CE(all)。 |
 | 图 5 · LIBERO-10 与跨套件汇总 | 完成 LIBERO 的分掩码 SR 与 CE 曲线，再与已完成的 ManiSkill 结果等权汇总。 |
 | 图 6 · Franka 真机 | 待取得授权设备或逐回合实测记录，汇总 DP、IP 在摆杯和倒液任务上的 SR、终点距离及倾角误差。 |

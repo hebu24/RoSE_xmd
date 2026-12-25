@@ -1,0 +1,8 @@
+[Unit]
+Description=Check RoSE repair-dec20 archive until batch completion
+[Timer]
+OnActiveSec=1s
+OnUnitInactiveSec=3min
+AccuracySec=10s
+[Install]
+WantedBy=timers.target
